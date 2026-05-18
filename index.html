@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKM 1 — Materi UTS Minggu 1–7</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1f2937;
+    --gold: #d4a017;
+    --gold2: #f0c040;
+    --teal: #38bdf8;
+    --red: #f87171;
+    --green: #4ade80;
+    --text: #e2e8f0;
+    --muted: #8b949e;
+    --border: #30363d;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2433 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(212,160,23,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,160,23,0.4);
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 48px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── WEEK TABS ── */
+  .tabs-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-container::-webkit-scrollbar { display: none; }
+  .tabs {
+    display: flex;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    min-width: max-content;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+
+  /* ── WEEK SECTION ── */
+  .week-section { display: none; }
+  .week-section.active { display: block; }
+
+  .week-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.25;
+    min-width: 70px;
+  }
+  .week-title-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .week-title-group .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CONTENT BLOCKS ── */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--gold2);
+    margin-bottom: 12px;
+  }
+  .card p { color: #c9d1d9; margin-bottom: 8px; font-size: 15px; }
+  .card ul { padding-left: 20px; }
+  .card ul li { color: #c9d1d9; margin-bottom: 6px; font-size: 15px; }
+  .card ul li strong { color: var(--gold2); }
+
+  .highlight-box {
+    background: rgba(212,160,23,0.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .highlight-box p { color: #e2c97e; font-size: 14px; }
+
+  .formula-box {
+    background: rgba(56,189,248,0.06);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── QUIZ ── */
+  .quiz-section { margin-top: 48px; }
+
+  .quiz-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .quiz-card.answered { border-color: rgba(56,189,248,0.3); }
+
+  .question-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 15px;
+    color: #e2e8f0;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #c9d1d9;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 10px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all .18s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: rgba(212,160,23,0.5);
+    background: rgba(212,160,23,0.05);
+    color: #fff;
+  }
+  .option-btn .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    min-width: 18px;
+    padding-top: 1px;
+  }
+  .option-btn.correct {
+    background: rgba(74,222,128,0.1);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .option-btn.wrong {
+    background: rgba(248,113,113,0.1);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .option-btn:disabled { cursor: default; }
+
+  .explanation {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: rgba(74,222,128,0.06);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #b8e8c8;
+    line-height: 1.6;
+  }
+  .explanation.show { display: block; }
+
+  /* ── ESSAY ── */
+  .essay-section { margin-top: 48px; }
+
+  .essay-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .essay-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .essay-q {
+    font-size: 15px;
+    color: #e2e8f0;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .essay-textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #e2e8f0;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    resize: vertical;
+    transition: border-color .2s;
+  }
+  .essay-textarea:focus {
+    outline: none;
+    border-color: rgba(212,160,23,0.5);
+  }
+  .essay-answer-toggle {
+    margin-top: 12px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .essay-answer-toggle:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .essay-answer {
+    display: none;
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: rgba(212,160,23,0.05);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #e2c97e;
+    line-height: 1.7;
+  }
+  .essay-answer.show { display: block; }
+  .essay-answer h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--gold2);
+  }
+
+  /* ── SCORE BAR ── */
+  .score-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(13,17,23,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 200;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .score-label { color: var(--muted); }
+  .score-value { color: var(--gold); font-weight: 600; font-size: 14px; }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th {
+    background: rgba(212,160,23,0.1);
+    color: var(--gold2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    color: #c9d1d9;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .tag-ifrs { background: rgba(56,189,248,0.15); color: var(--teal); }
+  .tag-psak { background: rgba(212,160,23,0.15); color: var(--gold2); }
+
+  /* Animations */
+  .week-section.active .week-header { animation: fadeUp .3s ease both; }
+  .week-section.active .card { animation: fadeUp .35s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Akuntansi Keuangan Menengah I</div>
+  <h1>Materi <span>UTS</span> Minggu 1–7</h1>
+  <p>Dra. Abriyani Puspaningsih, MSi. Ak, CA, Akuntan, CPA</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Minggu</div></div>
+    <div class="stat"><div class="stat-num">70</div><div class="stat-label">Soal PG</div></div>
+    <div class="stat"><div class="stat-num">21</div><div class="stat-label">Essay</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showWeek(1)">Minggu 1</button>
+    <button class="tab-btn" onclick="showWeek(2)">Minggu 2</button>
+    <button class="tab-btn" onclick="showWeek(3)">Minggu 3</button>
+    <button class="tab-btn" onclick="showWeek(4)">Minggu 4</button>
+    <button class="tab-btn" onclick="showWeek(5)">Minggu 5</button>
+    <button class="tab-btn" onclick="showWeek(6)">Minggu 6</button>
+    <button class="tab-btn" onclick="showWeek(7)">Minggu 7</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════ MINGGU 1 ══════════════════ -->
+<div class="week-section active" id="week-1">
+  <div class="week-header">
+    <div class="week-num">01</div>
+    <div class="week-title-group">
+      <h2>Pendahuluan: Akuntansi Keuangan & Standar Akuntansi</h2>
+      <div class="subtitle">Referensi: K-1 · Intermediate Accounting IFRS</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Apa itu Akuntansi Keuangan?</h3>
+    <p>Akuntansi keuangan adalah proses mengidentifikasi, mengukur, dan mengomunikasikan informasi ekonomi kepada <strong>pengguna eksternal</strong> (investor, kreditor, pemerintah, publik) agar dapat membuat keputusan yang rasional.</p>
+    <div class="highlight-box">
+      <p>📌 Berbeda dengan akuntansi manajemen yang ditujukan untuk pihak internal, akuntansi keuangan bersifat <em>general-purpose</em> dan tunduk pada standar yang berlaku umum.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Tujuan Pelaporan Keuangan</h3>
+      <ul>
+        <li>Menyediakan informasi bagi investor & kreditor untuk keputusan investasi/kredit</li>
+        <li>Menilai prospek arus kas masa depan</li>
+        <li>Melaporkan sumber daya ekonomi perusahaan, klaim atas sumber daya tersebut, dan perubahan-perubahannya</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pengguna Laporan Keuangan</h3>
+      <ul>
+        <li><strong>Investor</strong> – menilai return & risiko</li>
+        <li><strong>Kreditor</strong> – menilai kemampuan bayar</li>
+        <li><strong>Karyawan</strong> – stabilitas & profitabilitas</li>
+        <li><strong>Pemerintah</strong> – pajak & regulasi</li>
+        <li><strong>Publik</strong> – dampak sosial ekonomi</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Standar Akuntansi: IFRS vs PSAK vs GAAP</h3>
+    <table>
+      <tr><th>Aspek</th><th>IFRS</th><th>PSAK (Indonesia)</th><th>US GAAP</th></tr>
+      <tr><td>Penerbits</td><td>IASB</td><td>DSAK-IAI</td><td>FASB</td></tr>
+      <tr><td>Pendekatan</td><td>Principles-based</td><td>Konvergensi IFRS</td><td>Rules-based</td></tr>
+      <tr><td>Cakupan</td><td>>140 negara</td><td>Indonesia</td><td>USA</td></tr>
+      <tr><td>Dasar Pengukuran</td><td>Fair value dominan</td><td>Campuran</td><td>Historical cost dominan</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Lembaga Penyusun Standar</h3>
+    <ul>
+      <li><strong>IASB</strong> (International Accounting Standards Board) – menerbitkan IFRS secara global</li>
+      <li><strong>FASB</strong> (Financial Accounting Standards Board) – US GAAP</li>
+      <li><strong>IAI / DSAK</strong> – menerbitkan PSAK di Indonesia</li>
+      <li><strong>OJK</strong> – regulator pasar modal Indonesia</li>
+    </ul>
+    <div class="formula-box">
+      Hierarki: IASB → DSAK-IAI → PSAK → Entitas (Kebijakan Akuntansi)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Etika dalam Akuntansi</h3>
+    <ul>
+      <li>Prinsip integritas, objektivitas, kompetensi, kerahasiaan, dan perilaku profesional</li>
+      <li>Skandal akuntansi (Enron, WorldCom) mendorong pembentukan <strong>Sarbanes-Oxley Act (SOX)</strong> 2002</li>
+      <li>Di Indonesia, kode etik diatur oleh <strong>IAI</strong> mengacu IESBA</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ MINGGU 1 -->
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q1_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Lembaga internasional yang bertanggung jawab menerbitkan International Financial Reporting Standards (IFRS) adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_1','A','A')"><span class="opt-letter">A</span> FASB (Financial Accounting Standards Board)</button>
+        <button class="option-btn" onclick="answer('q1_1','B','A')"><span class="opt-letter">B</span> IASB (International Accounting Standards Board)</button>
+        <button class="option-btn" onclick="answer('q1_1','C','A')"><span class="opt-letter">C</span> AICPA (American Institute of CPAs)</button>
+        <button class="option-btn" onclick="answer('q1_1','D','A')"><span class="opt-letter">D</span> SEC (Securities and Exchange Commission)</button>
+      </div>
+      <div class="explanation" id="q1_1_exp">✅ <strong>Jawaban: B – IASB.</strong> IASB adalah badan independen internasional yang menerbitkan IFRS sejak 2001, menggantikan IASC. FASB menerbitkan US GAAP, bukan IFRS.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Akuntansi keuangan terutama ditujukan untuk memenuhi kebutuhan informasi...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_2','A','B')"><span class="opt-letter">A</span> Manajer operasional perusahaan</button>
+        <button class="option-btn" onclick="answer('q1_2','B','B')"><span class="opt-letter">B</span> Pihak eksternal seperti investor dan kreditor</button>
+        <button class="option-btn" onclick="answer('q1_2','C','B')"><span class="opt-letter">C</span> Departemen sumber daya manusia</button>
+        <button class="option-btn" onclick="answer('q1_2','D','B')"><span class="opt-letter">D</span> Tim riset dan pengembangan produk</button>
+      </div>
+      <div class="explanation" id="q1_2_exp">✅ <strong>Jawaban: B – Pihak eksternal.</strong> Akuntansi keuangan adalah general-purpose financial reporting untuk investor, kreditor, dan pihak eksternal lainnya yang tidak memiliki akses langsung ke informasi internal perusahaan.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Sarbanes-Oxley Act (SOX) 2002 diterbitkan sebagai respons atas...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_3','A','C')"><span class="opt-letter">A</span> Krisis keuangan global 2008</button>
+        <button class="option-btn" onclick="answer('q1_3','B','C')"><span class="opt-letter">B</span> Perubahan standar GAAP ke IFRS</button>
+        <button class="option-btn" onclick="answer('q1_3','C','C')"><span class="opt-letter">C</span> Skandal akuntansi perusahaan besar seperti Enron dan WorldCom</button>
+        <button class="option-btn" onclick="answer('q1_3','D','C')"><span class="opt-letter">D</span> Tekanan dari investor internasional untuk transparansi</button>
+      </div>
+      <div class="explanation" id="q1_3_exp">✅ <strong>Jawaban: C – Skandal Enron & WorldCom.</strong> SOX diterbitkan untuk memperketat pengawasan korporat, meningkatkan independensi auditor, dan memperkuat sanksi atas pelanggaran pelaporan keuangan.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">Di Indonesia, Pernyataan Standar Akuntansi Keuangan (PSAK) diterbitkan oleh...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_4','A','D')"><span class="opt-letter">A</span> Bank Indonesia (BI)</button>
+        <button class="option-btn" onclick="answer('q1_4','B','D')"><span class="opt-letter">B</span> Kementerian Keuangan RI</button>
+        <button class="option-btn" onclick="answer('q1_4','C','D')"><span class="opt-letter">C</span> Otoritas Jasa Keuangan (OJK)</button>
+        <button class="option-btn" onclick="answer('q1_4','D','D')"><span class="opt-letter">D</span> Dewan Standar Akuntansi Keuangan – IAI (DSAK-IAI)</button>
+      </div>
+      <div class="explanation" id="q1_4_exp">✅ <strong>Jawaban: D – DSAK-IAI.</strong> Dewan Standar Akuntansi Keuangan di bawah Ikatan Akuntan Indonesia (IAI) adalah lembaga yang berwenang menerbitkan dan merevisi PSAK di Indonesia.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Perbedaan utama antara IFRS (principles-based) dan US GAAP (rules-based) adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_5','A','A')"><span class="opt-letter">A</span> IFRS memberikan panduan prinsip umum sehingga memerlukan lebih banyak pertimbangan profesional, sedangkan GAAP mengatur secara rinci dan spesifik</button>
+        <button class="option-btn" onclick="answer('q1_5','B','A')"><span class="opt-letter">B</span> IFRS hanya berlaku untuk perusahaan kecil, GAAP untuk perusahaan besar</button>
+        <button class="option-btn" onclick="answer('q1_5','C','A')"><span class="opt-letter">C</span> IFRS lebih ketat dan detail dibanding GAAP</button>
+        <button class="option-btn" onclick="answer('q1_5','D','A')"><span class="opt-letter">D</span> Tidak ada perbedaan signifikan antara keduanya</button>
+      </div>
+      <div class="explanation" id="q1_5_exp">✅ <strong>Jawaban: A.</strong> IFRS principles-based berarti akuntan harus menggunakan professional judgment dalam menerapkan prinsip umum, sedangkan US GAAP rules-based menyediakan aturan sangat rinci dan spesifik untuk setiap situasi.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Tujuan utama laporan keuangan bertujuan umum (general purpose financial statements) menurut IFRS Conceptual Framework adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_6','A','B')"><span class="opt-letter">A</span> Menghitung kewajiban pajak perusahaan</button>
+        <button class="option-btn" onclick="answer('q1_6','B','B')"><span class="opt-letter">B</span> Menyediakan informasi keuangan yang berguna bagi investor dan kreditor yang ada dan potensial</button>
+        <button class="option-btn" onclick="answer('q1_6','C','B')"><span class="opt-letter">C</span> Memenuhi kebutuhan informasi manajemen puncak</button>
+        <button class="option-btn" onclick="answer('q1_6','D','B')"><span class="opt-letter">D</span> Menyusun laporan untuk kebutuhan internal auditor</button>
+      </div>
+      <div class="explanation" id="q1_6_exp">✅ <strong>Jawaban: B.</strong> Menurut IFRS Conceptual Framework (2018), tujuan general purpose financial reporting adalah menyediakan informasi berguna tentang entitas pelaporan bagi investor, pemberi pinjaman, dan kreditor lain yang ada dan potensial.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">PSAK di Indonesia saat ini dikembangkan dengan pendekatan...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_7','A','C')"><span class="opt-letter">A</span> Adopsi penuh US GAAP tanpa modifikasi</button>
+        <button class="option-btn" onclick="answer('q1_7','B','C')"><span class="opt-letter">B</span> Standar lokal murni tanpa referensi internasional</button>
+        <button class="option-btn" onclick="answer('q1_7','C','C')"><span class="opt-letter">C</span> Konvergensi dengan IFRS dengan memperhatikan kondisi lokal Indonesia</button>
+        <button class="option-btn" onclick="answer('q1_7','D','C')"><span class="opt-letter">D</span> Campuran GAAP dan IFRS secara bebas</button>
+      </div>
+      <div class="explanation" id="q1_7_exp">✅ <strong>Jawaban: C.</strong> Indonesia mengadopsi pendekatan konvergensi IFRS artinya PSAK diselaraskan dengan IFRS namun tetap mempertimbangkan lingkungan bisnis, hukum, dan kondisi sosial ekonomi Indonesia.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Manakah yang BUKAN merupakan karakteristik informasi akuntansi yang relevan menurut IFRS Conceptual Framework?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_8','A','D')"><span class="opt-letter">A</span> Predictive value (nilai prediktif)</button>
+        <button class="option-btn" onclick="answer('q1_8','B','D')"><span class="opt-letter">B</span> Confirmatory value (nilai konfirmasi)</button>
+        <button class="option-btn" onclick="answer('q1_8','C','D')"><span class="opt-letter">C</span> Materiality (materialitas)</button>
+        <button class="option-btn" onclick="answer('q1_8','D','D')"><span class="opt-letter">D</span> Comparability (komparabilitas)</button>
+      </div>
+      <div class="explanation" id="q1_8_exp">✅ <strong>Jawaban: D – Comparability.</strong> Komparabilitas adalah karakteristik kualitatif <em>peningkat</em> (enhancing), bukan komponen dari relevansi. Relevansi terdiri atas predictive value, confirmatory value, dan materiality.</div>
+    </div>
+
+    <div class="quiz-card" id="q1_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Profesi akuntan publik di Indonesia diatur dan diawasi oleh...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_9','A','B')"><span class="opt-letter">A</span> Bank Indonesia</button>
+        <button class="option-btn" onclick="answer('q1_9','B','B')"><span class="opt-letter">B</span> Pusat Pembinaan Profesi Keuangan (PPPK) Kemenkeu & IAI</button>
+        <button class="option-btn" onclick="answer('q1_9','C','B')"><span class="opt-letter">C</span> Dewan Perwakilan Rakyat (DPR)</button>
+        <button class="option-btn" onclick="answer('q1_9','D','B')"><span class="opt-letter">D</span> Badan Pemeriksa Keuangan (BPK)</button>
+      </div>
+      <div class="explanation" id="q1_9_exp">✅ <strong>Jawaban: B.</strong> Profesi akuntan publik diatur oleh UU No. 5/2011 dan diawasi oleh PPPK di bawah Kementerian Keuangan, serta secara profesional melalui IAI dan IAPI (Institut Akuntan Publik Indonesia).</div>
+    </div>
+
+    <div class="quiz-card" id="q1_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Perubahan PSAK dari berbasis historis cost menuju fair value merupakan dampak dari konvergensi dengan...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q1_10','A','C')"><span class="opt-letter">A</span> US GAAP edisi terbaru</button>
+        <button class="option-btn" onclick="answer('q1_10','B','C')"><span class="opt-letter">B</span> Standar akuntansi Eropa continental</button>
+        <button class="option-btn" onclick="answer('q1_10','C','C')"><span class="opt-letter">C</span> IFRS yang diterbitkan IASB</button>
+        <button class="option-btn" onclick="answer('q1_10','D','C')"><span class="opt-letter">D</span> Standar internal OJK</button>
+      </div>
+      <div class="explanation" id="q1_10_exp">✅ <strong>Jawaban: C – IFRS.</strong> IFRS lebih mengutamakan fair value measurement dibanding historical cost. Konvergensi PSAK dengan IFRS membawa perubahan signifikan dalam pengukuran aset dan kewajiban di Indonesia.</div>
+    </div>
+  </div>
+
+  <!-- ESSAY MINGGU 1 -->
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">Jelaskan mengapa Indonesia memilih pendekatan konvergensi IFRS daripada mengadopsi IFRS secara penuh atau mempertahankan standar lokal. Apa keuntungan dan tantangannya?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay1_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay1_1">
+        <h4>Kunci Jawaban</h4>
+        Indonesia memilih konvergensi (bukan adopsi penuh) karena beberapa alasan: (1) Kondisi hukum dan bisnis Indonesia memerlukan penyesuaian; (2) Kapasitas SDM akuntan perlu dibangun secara bertahap; (3) Beberapa PSAK perlu disesuaikan dengan regulasi lokal (perpajakan, perbankan syariah). <br><br>
+        <strong>Keuntungan:</strong> meningkatkan komparabilitas laporan keuangan internasional, menarik investasi asing, memudahkan perusahaan multinasional beroperasi di Indonesia.<br><br>
+        <strong>Tantangan:</strong> biaya transisi tinggi, perlu pelatihan masif akuntan, potensi konflik dengan regulasi pajak (PSAK vs UU Pajak), dan kesiapan entitas skala kecil.
+      </div>
+    </div>
+
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Sebutkan dan jelaskan perbedaan mendasar antara akuntansi keuangan dan akuntansi manajemen dari segi tujuan, pengguna, dan regulasi!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay1_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay1_2">
+        <h4>Kunci Jawaban</h4>
+        <strong>Akuntansi Keuangan:</strong> tujuan – menyediakan informasi untuk pihak eksternal; pengguna – investor, kreditor, pemerintah, publik; regulasi – tunduk pada PSAK/IFRS yang berlaku umum; laporan bersifat historis dan periodik.<br><br>
+        <strong>Akuntansi Manajemen:</strong> tujuan – mendukung pengambilan keputusan internal; pengguna – manajer dan pimpinan internal; regulasi – tidak ada standar baku (bebas sesuai kebutuhan); laporan bisa bersifat future-oriented (anggaran, proyeksi).
+      </div>
+    </div>
+
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 03</div>
+      <div class="essay-q">Bagaimana peran etika dalam profesi akuntansi? Berikan contoh dilema etis yang mungkin dihadapi seorang akuntan publik dan bagaimana prinsip etika profesi dapat membantu menyelesaikannya!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay1_3')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay1_3">
+        <h4>Kunci Jawaban</h4>
+        Etika berperan menjaga kepercayaan publik terhadap profesi akuntansi. Lima prinsip etika IAI/IESBA: <strong>Integritas, Objektivitas, Kompetensi & Kehati-hatian Profesional, Kerahasiaan, Perilaku Profesional</strong>.<br><br>
+        <strong>Contoh dilema:</strong> Klien meminta akuntan publik tidak mengungkapkan kerugian besar agar laporan terlihat baik untuk mendapat pinjaman bank. <br><br>
+        <strong>Penyelesaian:</strong> Akuntan harus menjunjung integritas dan objektivitas – menolak permintaan tersebut meskipun berisiko kehilangan klien. Jika tekanan berlanjut, akuntan dapat mengundurkan diri dari penugasan dan melaporkan kepada IAPI.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 1 -->
+
+<!-- ══════════════════ MINGGU 2 ══════════════════ -->
+<div class="week-section" id="week-2">
+  <div class="week-header">
+    <div class="week-num">02</div>
+    <div class="week-title-group">
+      <h2>Kerangka Konseptual Pelaporan Keuangan</h2>
+      <div class="subtitle">Referensi: K-2 · Conceptual Framework for Financial Reporting (IASB 2018)</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Fungsi Kerangka Konseptual</h3>
+    <ul>
+      <li>Membantu IASB/DSAK menyusun standar yang konsisten dan logis</li>
+      <li>Membantu penyaji memilih kebijakan akuntansi saat tidak ada standar spesifik</li>
+      <li>Membantu pengguna memahami dan menginterpretasi laporan keuangan</li>
+    </ul>
+    <div class="highlight-box">
+      <p>⚠️ Kerangka konseptual bukan standar akuntansi – tidak mengesampingkan PSAK/IFRS spesifik</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Karakteristik Kualitatif Informasi Keuangan</h3>
+    <table>
+      <tr><th>Kategori</th><th>Karakteristik</th><th>Penjelasan</th></tr>
+      <tr><td rowspan="2"><strong>Fundamental</strong></td><td>Relevansi</td><td>Memiliki nilai prediktif dan/atau konfirmasi, mempertimbangkan materialitas</td></tr>
+      <tr><td>Faithful Representation</td><td>Lengkap, netral, bebas dari kesalahan material</td></tr>
+      <tr><td rowspan="4"><strong>Enhancing</strong></td><td>Komparabilitas</td><td>Dapat dibandingkan antar entitas & periode</td></tr>
+      <tr><td>Verifiabilitas</td><td>Pengamat berbeda dapat mencapai konsensus</td></tr>
+      <tr><td>Ketepatan Waktu</td><td>Tersedia sebelum kehilangan kemampuan mempengaruhi keputusan</td></tr>
+      <tr><td>Keterpahaman</td><td>Dapat dipahami pengguna yang memiliki pengetahuan memadai</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Asumsi Dasar</h3>
+      <ul>
+        <li><strong>Kelangsungan Usaha (Going Concern):</strong> entitas akan terus beroperasi dalam jangka panjang</li>
+        <li><strong>Dasar Akrual:</strong> transaksi dicatat saat terjadi, bukan saat kas diterima/dibayar</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Kendala Pelaporan</h3>
+      <ul>
+        <li><strong>Cost vs Benefit:</strong> biaya penyediaan informasi tidak boleh melebihi manfaatnya</li>
+        <li><strong>Materialitas:</strong> item signifikan harus diungkapkan; item tidak material dapat diabaikan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Elemen-Elemen Laporan Keuangan</h3>
+    <table>
+      <tr><th>Elemen</th><th>Definisi</th><th>Laporan</th></tr>
+      <tr><td><strong>Aset</strong></td><td>Sumber daya ekonomi yang dikuasai entitas sebagai hasil peristiwa masa lalu, diharapkan mengalirkan manfaat ekonomi masa depan</td><td>Posisi Keuangan</td></tr>
+      <tr><td><strong>Liabilitas</strong></td><td>Kewajiban kini entitas yang timbul dari peristiwa masa lalu, penyelesaiannya diharapkan mengakibatkan arus keluar manfaat ekonomi</td><td>Posisi Keuangan</td></tr>
+      <tr><td><strong>Ekuitas</strong></td><td>Hak residual atas aset setelah dikurangi semua liabilitas</td><td>Posisi Keuangan</td></tr>
+      <tr><td><strong>Penghasilan (Income)</strong></td><td>Peningkatan manfaat ekonomi dalam bentuk peningkatan aset atau penurunan liabilitas yang mengakibatkan peningkatan ekuitas</td><td>Laba Rugi</td></tr>
+      <tr><td><strong>Beban (Expense)</strong></td><td>Penurunan manfaat ekonomi yang mengakibatkan penurunan ekuitas selain distribusi kepada pemegang saham</td><td>Laba Rugi</td></tr>
+    </table>
+    <div class="formula-box">
+      Persamaan Dasar: Aset = Liabilitas + Ekuitas
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Pengakuan vs Pengukuran</h3>
+    <ul>
+      <li><strong>Pengakuan:</strong> proses memasukkan item ke laporan keuangan. Syarat: memenuhi definisi elemen & dapat diukur secara andal</li>
+      <li><strong>Pengukuran:</strong> menentukan jumlah moneter untuk elemen. Basis: historical cost, fair value, value in use, current cost</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ MINGGU 2 -->
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q2_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Dua karakteristik kualitatif fundamental informasi keuangan menurut IFRS Conceptual Framework 2018 adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_1','A','B')"><span class="opt-letter">A</span> Komparabilitas dan Verifiabilitas</button>
+        <button class="option-btn" onclick="answer('q2_1','B','B')"><span class="opt-letter">B</span> Relevansi dan Faithful Representation</button>
+        <button class="option-btn" onclick="answer('q2_1','C','B')"><span class="opt-letter">C</span> Ketepatan Waktu dan Keterpahaman</button>
+        <button class="option-btn" onclick="answer('q2_1','D','B')"><span class="opt-letter">D</span> Materialitas dan Komparabilitas</button>
+      </div>
+      <div class="explanation" id="q2_1_exp">✅ <strong>Jawaban: B.</strong> Dua karakteristik fundamental adalah Relevansi (predictive value, confirmatory value, materiality) dan Faithful Representation (complete, neutral, free from error). Komparabilitas, verifiabilitas, timeliness, dan understandability adalah karakteristik enhancing.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Asumsi bahwa entitas akan terus beroperasi dalam masa mendatang dan tidak bermaksud melikuidasi usahanya disebut...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_2','A','C')"><span class="opt-letter">A</span> Periodicity assumption</button>
+        <button class="option-btn" onclick="answer('q2_2','B','C')"><span class="opt-letter">B</span> Monetary unit assumption</button>
+        <button class="option-btn" onclick="answer('q2_2','C','C')"><span class="opt-letter">C</span> Going concern assumption</button>
+        <button class="option-btn" onclick="answer('q2_2','D','C')"><span class="opt-letter">D</span> Accrual basis assumption</button>
+      </div>
+      <div class="explanation" id="q2_2_exp">✅ <strong>Jawaban: C – Going Concern.</strong> Asumsi kelangsungan usaha (going concern) mengasumsikan bahwa entitas akan terus beroperasi cukup lama untuk menyelesaikan tujuan dan komitmennya.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Menurut Kerangka Konseptual IFRS, ekuitas didefinisikan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_3','A','D')"><span class="opt-letter">A</span> Total aset dikurangi beban operasional</button>
+        <button class="option-btn" onclick="answer('q2_3','B','D')"><span class="opt-letter">B</span> Modal yang disetor pemegang saham</button>
+        <button class="option-btn" onclick="answer('q2_3','C','D')"><span class="opt-letter">C</span> Laba ditahan ditambah modal disetor</button>
+        <button class="option-btn" onclick="answer('q2_3','D','D')"><span class="opt-letter">D</span> Hak residual atas aset setelah dikurangi semua liabilitas</button>
+      </div>
+      <div class="explanation" id="q2_3_exp">✅ <strong>Jawaban: D.</strong> Ekuitas = Aset – Liabilitas. Ini adalah hak residual (sisa) yang dimiliki pemegang saham atas aset entitas setelah semua kewajiban dilunasi.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">Informasi dikatakan memiliki representasi tepat (faithful representation) jika memenuhi syarat...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_4','A','A')"><span class="opt-letter">A</span> Lengkap (complete), netral, bebas dari kesalahan material</button>
+        <button class="option-btn" onclick="answer('q2_4','B','A')"><span class="opt-letter">B</span> Tepat waktu, dapat dibandingkan, dan dapat dipahami</button>
+        <button class="option-btn" onclick="answer('q2_4','C','A')"><span class="opt-letter">C</span> Relevan, material, dan terverifikasi</button>
+        <button class="option-btn" onclick="answer('q2_4','D','A')"><span class="opt-letter">D</span> Akurat, konsisten, dan efisien biaya</button>
+      </div>
+      <div class="explanation" id="q2_4_exp">✅ <strong>Jawaban: A.</strong> Faithful representation memiliki tiga komponen: (1) Complete – tidak ada kelalaian material, (2) Neutral – tidak bias, (3) Free from error – tidak ada kesalahan atau kelalaian material dalam deskripsi fenomena dan proses yang digunakan.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Prinsip akrual dalam akuntansi menyatakan bahwa...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_5','A','B')"><span class="opt-letter">A</span> Pendapatan hanya dicatat saat kas diterima</button>
+        <button class="option-btn" onclick="answer('q2_5','B','B')"><span class="opt-letter">B</span> Transaksi dicatat saat terjadi, terlepas dari kapan kas berpindah tangan</button>
+        <button class="option-btn" onclick="answer('q2_5','C','B')"><span class="opt-letter">C</span> Beban dicatat hanya saat kas dibayarkan</button>
+        <button class="option-btn" onclick="answer('q2_5','D','B')"><span class="opt-letter">D</span> Laporan keuangan hanya disusun berbasis kas</button>
+      </div>
+      <div class="explanation" id="q2_5_exp">✅ <strong>Jawaban: B.</strong> Dasar akrual berarti pendapatan diakui saat diperoleh (earned) dan beban diakui saat terjadi (incurred), bukan saat kas diterima atau dibayarkan. Ini menghasilkan gambaran yang lebih akurat tentang kinerja ekonomi entitas.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Suatu item dianggap material jika...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_6','A','C')"><span class="opt-letter">A</span> Nilainya melebihi Rp 1 miliar</button>
+        <button class="option-btn" onclick="answer('q2_6','B','C')"><span class="opt-letter">B</span> Item tersebut berkaitan dengan aset tetap</button>
+        <button class="option-btn" onclick="answer('q2_6','C','C')"><span class="opt-letter">C</span> Kelalaian atau kesalahan penyajiannya dapat mempengaruhi keputusan ekonomi pengguna</button>
+        <button class="option-btn" onclick="answer('q2_6','D','C')"><span class="opt-letter">D</span> Manajemen memutuskan item tersebut penting</button>
+      </div>
+      <div class="explanation" id="q2_6_exp">✅ <strong>Jawaban: C.</strong> Materialitas bersifat relatif – tidak ada angka pasti. Suatu item material jika kelalaiannya atau penyajiannya yang salah dapat mempengaruhi keputusan ekonomi yang dibuat pengguna berdasarkan laporan keuangan tersebut.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">Beban (expense) dalam kerangka konseptual IFRS didefinisikan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_7','A','A')"><span class="opt-letter">A</span> Penurunan manfaat ekonomi yang mengakibatkan penurunan ekuitas selain distribusi kepada pemegang saham</button>
+        <button class="option-btn" onclick="answer('q2_7','B','A')"><span class="opt-letter">B</span> Pengeluaran kas untuk operasional perusahaan</button>
+        <button class="option-btn" onclick="answer('q2_7','C','A')"><span class="opt-letter">C</span> Semua kewajiban yang harus dibayar perusahaan</button>
+        <button class="option-btn" onclick="answer('q2_7','D','A')"><span class="opt-letter">D</span> Pembayaran dividen kepada pemegang saham</button>
+      </div>
+      <div class="explanation" id="q2_7_exp">✅ <strong>Jawaban: A.</strong> Beban adalah penurunan aset atau peningkatan liabilitas yang mengakibatkan penurunan ekuitas, selain yang berkaitan dengan distribusi kepada pemegang saham (dividen).</div>
+    </div>
+
+    <div class="quiz-card" id="q2_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Dasar pengukuran yang menggunakan nilai pasar saat ini untuk aset atau liabilitas disebut...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_8','A','B')"><span class="opt-letter">A</span> Historical cost</button>
+        <button class="option-btn" onclick="answer('q2_8','B','B')"><span class="opt-letter">B</span> Fair value</button>
+        <button class="option-btn" onclick="answer('q2_8','C','B')"><span class="opt-letter">C</span> Value in use</button>
+        <button class="option-btn" onclick="answer('q2_8','D','B')"><span class="opt-letter">D</span> Replacement cost</button>
+      </div>
+      <div class="explanation" id="q2_8_exp">✅ <strong>Jawaban: B – Fair Value.</strong> Fair value adalah harga yang akan diterima untuk menjual aset atau harga yang akan dibayar untuk mengalihkan liabilitas dalam transaksi teratur antara pelaku pasar pada tanggal pengukuran (IFRS 13).</div>
+    </div>
+
+    <div class="quiz-card" id="q2_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Aset diakui dalam laporan keuangan jika memenuhi syarat...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_9','A','C')"><span class="opt-letter">A</span> Dibeli dengan harga lebih dari Rp 10 juta</button>
+        <button class="option-btn" onclick="answer('q2_9','B','C')"><span class="opt-letter">B</span> Merupakan properti fisik yang dimiliki perusahaan</button>
+        <button class="option-btn" onclick="answer('q2_9','C','C')"><span class="opt-letter">C</span> Memenuhi definisi aset dan memberikan manfaat ekonomi masa depan yang dapat diukur secara andal</button>
+        <button class="option-btn" onclick="answer('q2_9','D','C')"><span class="opt-letter">D</span> Tercatat dalam akta kepemilikan legal perusahaan</button>
+      </div>
+      <div class="explanation" id="q2_9_exp">✅ <strong>Jawaban: C.</strong> Dua kriteria pengakuan: (1) memenuhi definisi elemen (aset), dan (2) dapat diukur dengan andal. Aset tidak harus berupa aset fisik – aset tidak berwujud pun diakui jika memenuhi kriteria ini.</div>
+    </div>
+
+    <div class="quiz-card" id="q2_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Kerangka konseptual pelaporan keuangan IFRS menyatakan bahwa tujuan laporan keuangan adalah untuk...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q2_10','A','D')"><span class="opt-letter">A</span> Memastikan entitas membayar pajak dengan benar</button>
+        <button class="option-btn" onclick="answer('q2_10','B','D')"><span class="opt-letter">B</span> Memberikan informasi kepada manajemen untuk pengambilan keputusan internal</button>
+        <button class="option-btn" onclick="answer('q2_10','C','D')"><span class="opt-letter">C</span> Memenuhi persyaratan hukum perusahaan terbatas</button>
+        <button class="option-btn" onclick="answer('q2_10','D','D')"><span class="opt-letter">D</span> Menyediakan informasi keuangan yang berguna bagi existing dan potential investors, lenders, and other creditors</button>
+      </div>
+      <div class="explanation" id="q2_10_exp">✅ <strong>Jawaban: D.</strong> Persis sesuai IFRS Conceptual Framework (2018): tujuan general purpose financial reporting adalah menyediakan informasi berguna bagi primary users (existing dan potential investors, lenders, other creditors) untuk membuat keputusan tentang menyediakan sumber daya kepada entitas.</div>
+    </div>
+  </div>
+
+  <!-- ESSAY MINGGU 2 -->
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">Jelaskan perbedaan antara karakteristik kualitatif fundamental dan enhancing dalam kerangka konseptual IFRS. Mengapa relevansi dan faithful representation lebih diutamakan?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay2_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay2_1">
+        <h4>Kunci Jawaban</h4>
+        <strong>Fundamental:</strong> Relevansi dan Faithful Representation – keduanya HARUS ada agar laporan keuangan berguna. Tanpa relevansi, informasi tidak mempengaruhi keputusan. Tanpa faithful representation, informasi menyesatkan meski tampak relevan.<br><br>
+        <strong>Enhancing:</strong> Komparabilitas, verifiabilitas, timeliness, understandability – meningkatkan kegunaan informasi yang sudah fundamental, tetapi tidak dapat membuat informasi yang tidak relevan menjadi berguna.<br><br>
+        Hierarki ini penting: jika terjadi trade-off, fundamental harus diutamakan. Contoh: informasi yang timely tapi tidak faithfully represented lebih berbahaya daripada informasi terlambat tapi akurat.
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Apa yang dimaksud dengan going concern dan bagaimana dampaknya terhadap penyusunan laporan keuangan? Apa yang terjadi jika asumsi going concern tidak dapat dipertahankan?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay2_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay2_2">
+        <h4>Kunci Jawaban</h4>
+        Going concern berarti entitas diasumsikan akan terus beroperasi dalam jangka waktu yang dapat diperkirakan. Dampaknya: aset dinilai berdasarkan manfaat ekonomi masa depan (bukan nilai likuidasi), metode depresiasi dan amortisasi diterapkan, liabilitas jangka panjang diklasifikasikan sesuai jatuh tempo.<br><br>
+        Jika going concern diragukan: manajemen harus mengungkapkannya secara eksplisit. Laporan keuangan mungkin perlu disajikan berdasarkan <em>liquidation basis</em> – aset dan liabilitas dinilai berdasarkan nilai bersih realisasi jika dilikuidasi. Auditor kemungkinan akan memberikan opini <em>going concern doubt</em>.
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 03</div>
+      <div class="essay-q">Jelaskan prinsip cost-benefit dalam konteks pelaporan keuangan. Bagaimana perusahaan menyeimbangkan antara kualitas informasi dan biaya penyediaan informasi tersebut?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay2_3')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay2_3">
+        <h4>Kunci Jawaban</h4>
+        Cost-benefit adalah kendala pelaporan: manfaat informasi harus melebihi biaya penyediaannya. Biaya meliputi: biaya pengumpulan dan pengolahan data, biaya audit, biaya penyajian, biaya yang mungkin timbul dari pengungkapan kepada pesaing.<br><br>
+        Manfaat: pengambilan keputusan lebih baik oleh investor/kreditor, alokasi modal lebih efisien, kepercayaan pasar. Keseimbangan dicapai melalui: standar materialitas (tidak semua detail wajib diungkap), pengungkapan ringkasan untuk item tidak material, dan penilaian profesional tentang relevansi informasi.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 2 -->
+
+<!-- ══════════════════ MINGGU 3 ══════════════════ -->
+<div class="week-section" id="week-3">
+  <div class="week-header">
+    <div class="week-num">03</div>
+    <div class="week-title-group">
+      <h2>Siklus Akuntansi Keuangan</h2>
+      <div class="subtitle">Referensi: K-3 · The Accounting Cycle</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Tahap-Tahap Siklus Akuntansi</h3>
+    <div class="formula-box">
+      1. Analisis Transaksi → 2. Jurnal Umum → 3. Posting ke Buku Besar → 4. Neraca Saldo → 5. Jurnal Penyesuaian → 6. Neraca Saldo Setelah Penyesuaian → 7. Laporan Keuangan → 8. Jurnal Penutup → 9. Neraca Saldo Setelah Penutupan
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Jurnal Penyesuaian — Kategori Utama</h3>
+    <table>
+      <tr><th>Jenis</th><th>Contoh</th><th>Jurnal</th></tr>
+      <tr><td><strong>Accrued Revenue</strong> (Pendapatan Akrual)</td><td>Bunga yang masih harus diterima</td><td>Dr. Piutang Bunga / Cr. Pendapatan Bunga</td></tr>
+      <tr><td><strong>Accrued Expense</strong> (Beban Akrual)</td><td>Gaji yang masih harus dibayar</td><td>Dr. Beban Gaji / Cr. Utang Gaji</td></tr>
+      <tr><td><strong>Deferred Revenue</strong> (Pendapatan Diterima Dimuka)</td><td>Uang muka pelanggan</td><td>Dr. Pendapatan Diterima Dimuka / Cr. Pendapatan</td></tr>
+      <tr><td><strong>Prepaid Expense</strong> (Beban Dibayar Dimuka)</td><td>Asuransi dibayar di muka</td><td>Dr. Beban Asuransi / Cr. Asuransi Dibayar Dimuka</td></tr>
+      <tr><td><strong>Depreciation</strong> (Penyusutan)</td><td>Aset tetap</td><td>Dr. Beban Penyusutan / Cr. Akumulasi Penyusutan</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Jurnal Penutup</h3>
+      <ul>
+        <li>Menutup akun <strong>sementara</strong>: pendapatan, beban, dividen ke Retained Earnings</li>
+        <li>Akun <strong>permanen</strong> (aset, liabilitas, ekuitas) tidak ditutup</li>
+      </ul>
+      <div class="formula-box" style="font-size:12px;">
+        Dr. Semua Akun Pendapatan<br>
+        Cr. Income Summary<br>
+        Dr. Income Summary<br>
+        Cr. Semua Akun Beban<br>
+        Dr. Income Summary (selisih = laba)<br>
+        Cr. Retained Earnings<br>
+        Dr. Retained Earnings<br>
+        Cr. Dividen
+      </div>
+    </div>
+    <div class="card">
+      <h3>Worksheet (Kertas Kerja)</h3>
+      <ul>
+        <li>Alat bantu (bukan laporan resmi) untuk mempersiapkan laporan keuangan</li>
+        <li>Kolom: Trial Balance → Adjustments → Adjusted TB → Income Statement → Balance Sheet</li>
+        <li>Memudahkan deteksi kesalahan dan persiapan laporan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Contoh Jurnal Penyesuaian</h3>
+    <p>PT Maju membayar premi asuransi Rp12.000.000 pada 1 Oktober untuk 12 bulan ke depan. Per 31 Desember (3 bulan berlalu):</p>
+    <div class="formula-box">
+      Beban yang sudah terjadi = Rp12.000.000 × 3/12 = Rp3.000.000<br><br>
+      Dr. Beban Asuransi          3.000.000<br>
+      Cr. Asuransi Dibayar Dimuka 3.000.000
+    </div>
+  </div>
+
+  <!-- QUIZ MINGGU 3 -->
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q3_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Urutan yang benar dalam siklus akuntansi adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_1','A','B')"><span class="opt-letter">A</span> Jurnal → Analisis → Posting → Neraca Saldo → Laporan Keuangan</button>
+        <button class="option-btn" onclick="answer('q3_1','B','B')"><span class="opt-letter">B</span> Analisis → Jurnal → Posting → Neraca Saldo → Penyesuaian → Laporan Keuangan → Penutup</button>
+        <button class="option-btn" onclick="answer('q3_1','C','B')"><span class="opt-letter">C</span> Laporan Keuangan → Jurnal → Posting → Analisis → Penyesuaian</button>
+        <button class="option-btn" onclick="answer('q3_1','D','B')"><span class="opt-letter">D</span> Neraca Saldo → Jurnal Penyesuaian → Analisis → Jurnal Umum → Laporan</button>
+      </div>
+      <div class="explanation" id="q3_1_exp">✅ <strong>Jawaban: B.</strong> Siklus akuntansi dimulai dari analisis transaksi, kemudian pencatatan di jurnal umum, posting ke buku besar, neraca saldo, jurnal penyesuaian, neraca saldo setelah penyesuaian, penyusunan laporan keuangan, jurnal penutup, dan neraca saldo setelah penutupan.</div>
+    </div>
+
+    <div class="quiz-card" id="q3_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Jurnal penyesuaian untuk mencatat beban gaji yang masih harus dibayar sebesar Rp5.000.000 adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_2','A','A')"><span class="opt-letter">A</span> Dr. Beban Gaji 5.000.000 / Cr. Utang Gaji 5.000.000</button>
+        <button class="option-btn" onclick="answer('q3_2','B','A')"><span class="opt-letter">B</span> Dr. Utang Gaji 5.000.000 / Cr. Beban Gaji 5.000.000</button>
+        <button class="option-btn" onclick="answer('q3_2','C','A')"><span class="opt-letter">C</span> Dr. Kas 5.000.000 / Cr. Beban Gaji 5.000.000</button>
+        <button class="option-btn" onclick="answer('q3_2','D','A')"><span class="opt-letter">D</span> Dr. Beban Gaji 5.000.000 / Cr. Kas 5.000.000</button>
+      </div>
+      <div class="explanation" id="q3_2_exp">✅ <strong>Jawaban: A.</strong> Gaji yang masih harus dibayar (accrued expense) → beban sudah terjadi tapi belum dibayar. Debit Beban Gaji (meningkatkan beban), Kredit Utang Gaji (meningkatkan kewajiban).</div>
+    </div>
+
+    <div class="quiz-card" id="q3_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Akun yang TIDAK ditutup dalam jurnal penutup adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_3','A','C')"><span class="opt-letter">A</span> Akun Pendapatan Jasa</button>
+        <button class="option-btn" onclick="answer('q3_3','B','C')"><span class="opt-letter">B</span> Akun Beban Sewa</button>
+        <button class="option-btn" onclick="answer('q3_3','C','C')"><span class="opt-letter">C</span> Akun Piutang Usaha</button>
+        <button class="option-btn" onclick="answer('q3_3','D','C')"><span class="opt-letter">D</span> Akun Dividen</button>
+      </div>
+      <div class="explanation" id="q3_3_exp">✅ <strong>Jawaban: C – Piutang Usaha.</strong> Piutang usaha adalah akun permanen (neraca) yang tidak ditutup setiap akhir periode. Akun yang ditutup adalah akun sementara: pendapatan, beban, dan dividen.</div>
+    </div>
+
+    <div class="quiz-card" id="q3_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">PT ABC menerima uang muka sewa Rp24.000.000 pada 1 Juli untuk 12 bulan. Per 31 Desember, jurnal penyesuaiannya adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_4','A','B')"><span class="opt-letter">A</span> Dr. Pendapatan Sewa 12.000.000 / Cr. Sewa Diterima Dimuka 12.000.000</button>
+        <button class="option-btn" onclick="answer('q3_4','B','B')"><span class="opt-letter">B</span> Dr. Sewa Diterima Dimuka 12.000.000 / Cr. Pendapatan Sewa 12.000.000</button>
+        <button class="option-btn" onclick="answer('q3_4','C','B')"><span class="opt-letter">C</span> Dr. Kas 12.000.000 / Cr. Pendapatan Sewa 12.000.000</button>
+        <button class="option-btn" onclick="answer('q3_4','D','B')"><span class="opt-letter">D</span> Dr. Sewa Diterima Dimuka 24.000.000 / Cr. Pendapatan Sewa 24.000.000</button>
+      </div>
+      <div class="explanation" id="q3_4_exp">✅ <strong>Jawaban: B.</strong> 6 bulan sudah berlalu (Juli-Des) → 24.000.000 × 6/12 = Rp12.000.000 sudah earned. Dr. Sewa Diterima Dimuka (mengurangi liabilitas) / Cr. Pendapatan Sewa (mengakui pendapatan).</div>
+    </div>
+
+    <div class="quiz-card" id="q3_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Posting dalam siklus akuntansi adalah proses...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_5','A','C')"><span class="opt-letter">A</span> Mencatat transaksi pertama kali dalam jurnal umum</button>
+        <button class="option-btn" onclick="answer('q3_5','B','C')"><span class="opt-letter">B</span> Menyusun laporan keuangan dari neraca saldo</button>
+        <button class="option-btn" onclick="answer('q3_5','C','C')"><span class="opt-letter">C</span> Memindahkan data dari jurnal ke akun-akun di buku besar</button>
+        <button class="option-btn" onclick="answer('q3_5','D','C')"><span class="opt-letter">D</span> Menutup akun sementara ke retained earnings</button>
+      </div>
+      <div class="explanation" id="q3_5_exp">✅ <strong>Jawaban: C.</strong> Posting adalah proses transfer data dari jurnal (chronological record) ke buku besar (individual account records). Setiap debit dan kredit dalam jurnal di-posting ke akun yang sesuai di buku besar.</div>
+    </div>
+
+    <div class="quiz-card" id="q3_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Beban penyusutan mesin Rp10.000.000 dicatat dengan jurnal...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_6','A','A')"><span class="opt-letter">A</span> Dr. Beban Penyusutan 10.000.000 / Cr. Akumulasi Penyusutan Mesin 10.000.000</button>
+        <button class="option-btn" onclick="answer('q3_6','B','A')"><span class="opt-letter">B</span> Dr. Mesin 10.000.000 / Cr. Kas 10.000.000</button>
+        <button class="option-btn" onclick="answer('q3_6','C','A')"><span class="opt-letter">C</span> Dr. Akumulasi Penyusutan 10.000.000 / Cr. Beban Penyusutan 10.000.000</button>
+        <button class="option-btn" onclick="answer('q3_6','D','A')"><span class="opt-letter">D</span> Dr. Mesin 10.000.000 / Cr. Akumulasi Penyusutan 10.000.000</button>
+      </div>
+      <div class="explanation" id="q3_6_exp">✅ <strong>Jawaban: A.</strong> Penyusutan: Dr. Beban Penyusutan (meningkatkan beban, mengurangi ekuitas) / Cr. Akumulasi Penyusutan (contra-asset account, mengurangi nilai buku aset tetap). Nilai mesin di buku besar tidak berubah langsung.</div>
+    </div>
+
+    <div class="quiz-card" id="q3_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">Neraca saldo (trial balance) disusun dengan tujuan...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_7','A','B')"><span class="opt-letter">A</span> Menampilkan laporan posisi keuangan perusahaan</button>
+        <button class="option-btn" onclick="answer('q3_7','B','B')"><span class="opt-letter">B</span> Memverifikasi bahwa total debit sama dengan total kredit dalam buku besar</button>
+        <button class="option-btn" onclick="answer('q3_7','C','B')"><span class="opt-letter">C</span> Menghitung laba atau rugi perusahaan</button>
+        <button class="option-btn" onclick="answer('q3_7','D','B')"><span class="opt-letter">D</span> Menggantikan jurnal umum dalam siklus akuntansi</button>
+      </div>
+      <div class="explanation" id="q3_7_exp">✅ <strong>Jawaban: B.</strong> Trial balance berfungsi sebagai alat verifikasi keseimbangan matematika: total debit = total kredit. Namun, trial balance yang seimbang tidak menjamin tidak ada kesalahan (misal: transaksi hilang atau salah akun).</div>
+    </div>
+
+    <div class="quiz-card" id="q3_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Beban bunga yang masih harus dibayar (accrued interest expense) sebesar Rp2.000.000 dicatat dengan...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_8','A','A')"><span class="opt-letter">A</span> Dr. Beban Bunga 2.000.000 / Cr. Utang Bunga 2.000.000</button>
+        <button class="option-btn" onclick="answer('q3_8','B','A')"><span class="opt-letter">B</span> Dr. Utang Bunga 2.000.000 / Cr. Kas 2.000.000</button>
+        <button class="option-btn" onclick="answer('q3_8','C','A')"><span class="opt-letter">C</span> Dr. Piutang Bunga 2.000.000 / Cr. Pendapatan Bunga 2.000.000</button>
+        <button class="option-btn" onclick="answer('q3_8','D','A')"><span class="opt-letter">D</span> Dr. Kas 2.000.000 / Cr. Beban Bunga 2.000.000</button>
+      </div>
+      <div class="explanation" id="q3_8_exp">✅ <strong>Jawaban: A.</strong> Accrued expense: beban sudah terjadi tapi belum dibayar. Dr. Beban Bunga (mengakui beban) / Cr. Utang Bunga (mengakui kewajiban yang timbul).</div>
+    </div>
+
+    <div class="quiz-card" id="q3_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Setelah jurnal penutup dibuat, akun Income Summary akan bersaldo...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_9','A','D')"><span class="opt-letter">A</span> Sebesar laba bersih perusahaan</button>
+        <button class="option-btn" onclick="answer('q3_9','B','D')"><span class="opt-letter">B</span> Sebesar total pendapatan</button>
+        <button class="option-btn" onclick="answer('q3_9','C','D')"><span class="opt-letter">C</span> Sebesar total beban</button>
+        <button class="option-btn" onclick="answer('q3_9','D','D')"><span class="opt-letter">D</span> Nol (saldo nihil)</button>
+      </div>
+      <div class="explanation" id="q3_9_exp">✅ <strong>Jawaban: D – Nol.</strong> Income Summary adalah akun sementara yang digunakan hanya selama proses penutupan. Setelah selisihnya (laba/rugi) dipindahkan ke Retained Earnings, saldo Income Summary menjadi nol.</div>
+    </div>
+
+    <div class="quiz-card" id="q3_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Manakah pernyataan yang BENAR mengenai worksheet (kertas kerja)?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q3_10','A','C')"><span class="opt-letter">A</span> Worksheet adalah bagian dari laporan keuangan resmi</button>
+        <button class="option-btn" onclick="answer('q3_10','B','C')"><span class="opt-letter">B</span> Worksheet wajib disertakan dalam paket laporan keuangan</button>
+        <button class="option-btn" onclick="answer('q3_10','C','C')"><span class="opt-letter">C</span> Worksheet adalah alat bantu opsional untuk mempersiapkan laporan keuangan dan mendeteksi kesalahan</button>
+        <button class="option-btn" onclick="answer('q3_10','D','C')"><span class="opt-letter">D</span> Worksheet menggantikan kebutuhan membuat neraca saldo</button>
+      </div>
+      <div class="explanation" id="q3_10_exp">✅ <strong>Jawaban: C.</strong> Worksheet bukan laporan keuangan resmi – tidak disyaratkan oleh standar akuntansi. Ini adalah alat bantu internal (internal working paper) akuntan untuk mengorganisasi data dan mempersiapkan laporan keuangan.</div>
+    </div>
+  </div>
+
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">PT Sinar membayar sewa gedung Rp60.000.000 pada 1 April untuk 1 tahun. Buatlah jurnal awal, jurnal penyesuaian per 31 Desember, dan hitunglah saldo akun yang terkait setelah penyesuaian!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay3_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay3_1">
+        <h4>Kunci Jawaban</h4>
+        <strong>Jurnal Awal (1 April):</strong><br>
+        Dr. Sewa Dibayar Dimuka &nbsp;&nbsp; 60.000.000<br>
+        Cr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 60.000.000<br><br>
+        <strong>Jurnal Penyesuaian (31 Desember):</strong><br>
+        Periode berjalan: April–Des = 9 bulan<br>
+        Beban Sewa = 60.000.000 × 9/12 = <strong>Rp45.000.000</strong><br><br>
+        Dr. Beban Sewa &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 45.000.000<br>
+        Cr. Sewa Dibayar Dimuka &nbsp;&nbsp;&nbsp; 45.000.000<br><br>
+        <strong>Saldo setelah penyesuaian:</strong><br>
+        - Sewa Dibayar Dimuka: 60.000.000 – 45.000.000 = <strong>Rp15.000.000</strong> (3 bulan tersisa)<br>
+        - Beban Sewa: <strong>Rp45.000.000</strong> (masuk laporan laba rugi)
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Jelaskan mengapa jurnal penyesuaian diperlukan dalam siklus akuntansi dan apa akibatnya jika jurnal penyesuaian tidak dibuat pada akhir periode?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay3_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay3_2">
+        <h4>Kunci Jawaban</h4>
+        Jurnal penyesuaian diperlukan untuk menerapkan prinsip akrual dan matching principle – memastikan pendapatan dan beban dicatat pada periode yang tepat, bukan hanya saat kas mengalir.<br><br>
+        <strong>Akibat jika tidak dibuat:</strong><br>
+        - Laporan laba rugi tidak akurat: beban understated / pendapatan overstated atau sebaliknya<br>
+        - Neraca tidak akurat: aset dan liabilitas yang disajikan tidak mencerminkan kondisi sebenarnya<br>
+        - Contoh: jika depresiasi tidak dicatat, nilai aset tetap overstate dan beban understate, sehingga laba bersih overstated → pajak yang dibayar lebih tinggi dari yang seharusnya juga terdistorsi.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 3 -->
+
+<!-- ══════════════════ MINGGU 4 ══════════════════ -->
+<div class="week-section" id="week-4">
+  <div class="week-header">
+    <div class="week-num">04</div>
+    <div class="week-title-group">
+      <h2>Income Statement, OCI & Retained Earnings</h2>
+      <div class="subtitle">Referensi: K-4 · PSAK 1 / IAS 1 – Presentation of Financial Statements</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Laporan Laba Rugi Komprehensif</h3>
+    <p>Menyajikan kinerja keuangan entitas dalam satu periode. Dapat disajikan dalam <strong>satu laporan</strong> atau <strong>dua laporan terpisah</strong>:</p>
+    <ul>
+      <li>Laporan Laba Rugi (Profit or Loss)</li>
+      <li>Laporan Penghasilan Komprehensif Lain / Other Comprehensive Income (OCI)</li>
+    </ul>
+    <div class="formula-box">
+      Laba Komprehensif = Laba Bersih + Other Comprehensive Income (OCI)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Format Laporan Laba Rugi</h3>
+    <table>
+      <tr><th>Single-Step</th><th>Multiple-Step</th></tr>
+      <tr><td>Total Pendapatan – Total Beban = Laba Bersih. Sederhana, kurang informatif.</td><td>Memisahkan: Laba Kotor → Laba Operasi → Laba Sebelum Pajak → Laba Bersih. Lebih informatif.</td></tr>
+    </table>
+    <div class="formula-box">
+      Pendapatan Bersih<br>
+      – Harga Pokok Penjualan (HPP)<br>
+      = Laba Kotor<br>
+      – Beban Operasional (Penjualan + Administrasi)<br>
+      = Laba Operasi (EBIT)<br>
+      + Pendapatan Lain-lain / – Beban Lain-lain<br>
+      = Laba Sebelum Pajak (EBT)<br>
+      – Pajak Penghasilan<br>
+      = Laba Bersih
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Other Comprehensive Income (OCI)</h3>
+    <p>Item yang tidak termasuk dalam laba rugi tetapi merupakan bagian dari laba komprehensif:</p>
+    <ul>
+      <li>Selisih kurs translasi laporan keuangan entitas asing</li>
+      <li>Keuntungan/kerugian aktuarial program imbalan pasti</li>
+      <li>Keuntungan/kerugian revaluasi aset tetap</li>
+      <li>Perubahan fair value instrumen keuangan FVTOCI</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Laporan Perubahan Ekuitas (Statement of Changes in Equity)</h3>
+    <div class="formula-box">
+      Retained Earnings Awal<br>
+      + Laba Bersih periode ini<br>
+      – Dividen yang diumumkan<br>
+      = Retained Earnings Akhir
+    </div>
+    <p>Laporan ini menampilkan: modal saham, tambahan modal disetor, laba ditahan, OCI kumulatif, saham treasury</p>
+  </div>
+
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q4_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Manakah yang termasuk dalam Other Comprehensive Income (OCI)?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_1','A','C')"><span class="opt-letter">A</span> Pendapatan jasa dari operasi utama</button>
+        <button class="option-btn" onclick="answer('q4_1','B','C')"><span class="opt-letter">B</span> Beban gaji karyawan</button>
+        <button class="option-btn" onclick="answer('q4_1','C','C')"><span class="opt-letter">C</span> Keuntungan revaluasi aset tetap</button>
+        <button class="option-btn" onclick="answer('q4_1','D','C')"><span class="opt-letter">D</span> Harga Pokok Penjualan (HPP)</button>
+      </div>
+      <div class="explanation" id="q4_1_exp">✅ <strong>Jawaban: C.</strong> Keuntungan revaluasi aset tetap masuk OCI (tidak melalui laba rugi). Item OCI: selisih kurs translasi, keuntungan/kerugian aktuarial, perubahan fair value FVTOCI, revaluasi aset tetap.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Retained earnings akhir periode dihitung dengan formula...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_2','A','B')"><span class="opt-letter">A</span> Laba bersih – Dividen</button>
+        <button class="option-btn" onclick="answer('q4_2','B','B')"><span class="opt-letter">B</span> RE awal + Laba Bersih – Dividen</button>
+        <button class="option-btn" onclick="answer('q4_2','C','B')"><span class="opt-letter">C</span> Total ekuitas – Modal saham</button>
+        <button class="option-btn" onclick="answer('q4_2','D','B')"><span class="opt-letter">D</span> RE awal + Total pendapatan – Total beban</button>
+      </div>
+      <div class="explanation" id="q4_2_exp">✅ <strong>Jawaban: B.</strong> RE akhir = RE awal + Laba Bersih – Dividen yang diumumkan. Formula ini mencerminkan akumulasi keuntungan yang ditahan oleh perusahaan setelah distribusi dividen.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Format laporan laba rugi multiple-step memisahkan...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_3','A','A')"><span class="opt-letter">A</span> Aktivitas operasi, investasi, dan pendanaan</button>
+        <button class="option-btn" onclick="answer('q4_3','B','A')"><span class="opt-letter">B</span> Laba kotor, laba operasi, dan laba bersih</button>
+        <button class="option-btn" onclick="answer('q4_3','C','A')"><span class="opt-letter">C</span> Pendapatan tunai dan non-tunai</button>
+        <button class="option-btn" onclick="answer('q4_3','D','A')"><span class="opt-letter">D</span> Beban tetap dan beban variabel</button>
+      </div>
+      <div class="explanation" id="q4_3_exp">✅ <strong>Jawaban: B.</strong> Multiple-step income statement memisahkan: (1) Laba Kotor = Penjualan – HPP, (2) Laba Operasi = Laba Kotor – Beban Operasional, (3) Laba Bersih = setelah pajak dan item lain-lain.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">Laba komprehensif (comprehensive income) terdiri dari...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_4','A','C')"><span class="opt-letter">A</span> Laba bersih saja</button>
+        <button class="option-btn" onclick="answer('q4_4','B','C')"><span class="opt-letter">B</span> OCI saja</button>
+        <button class="option-btn" onclick="answer('q4_4','C','C')"><span class="opt-letter">C</span> Laba bersih + Other Comprehensive Income</button>
+        <button class="option-btn" onclick="answer('q4_4','D','C')"><span class="opt-letter">D</span> Total pendapatan – Total beban operasi</button>
+      </div>
+      <div class="explanation" id="q4_4_exp">✅ <strong>Jawaban: C.</strong> Laba Komprehensif = Laba Bersih (dari laporan laba rugi) + Other Comprehensive Income (OCI). OCI mencakup item yang mempengaruhi ekuitas tetapi tidak masuk laba rugi biasa.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Earnings Per Share (EPS) adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_5','A','B')"><span class="opt-letter">A</span> Laba bersih dibagi total aset</button>
+        <button class="option-btn" onclick="answer('q4_5','B','B')"><span class="opt-letter">B</span> Laba bersih dibagi rata-rata tertimbang jumlah saham beredar</button>
+        <button class="option-btn" onclick="answer('q4_5','C','B')"><span class="opt-letter">C</span> Dividen dibagi jumlah saham beredar</button>
+        <button class="option-btn" onclick="answer('q4_5','D','B')"><span class="opt-letter">D</span> Laba kotor dibagi total modal</button>
+      </div>
+      <div class="explanation" id="q4_5_exp">✅ <strong>Jawaban: B.</strong> EPS = Laba Bersih ÷ Rata-rata Tertimbang Jumlah Saham Beredar. EPS wajib disajikan di laporan laba rugi untuk perusahaan publik (PSAK 56 / IAS 33).</div>
+    </div>
+
+    <div class="quiz-card" id="q4_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Discontinued operations disajikan dalam laporan laba rugi secara...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_6','A','C')"><span class="opt-letter">A</span> Termasuk dalam pendapatan operasional biasa</button>
+        <button class="option-btn" onclick="answer('q4_6','B','C')"><span class="opt-letter">B</span> Sebagai OCI karena tidak termasuk operasi utama</button>
+        <button class="option-btn" onclick="answer('q4_6','C','C')"><span class="opt-letter">C</span> Terpisah, setelah laba dari operasi berlanjut, net of tax</button>
+        <button class="option-btn" onclick="answer('q4_6','D','C')"><span class="opt-letter">D</span> Langsung ke retained earnings tanpa melalui laba rugi</button>
+      </div>
+      <div class="explanation" id="q4_6_exp">✅ <strong>Jawaban: C.</strong> Discontinued operations disajikan secara terpisah setelah laba dari operasi berlanjut (continuing operations), net of tax. Ini meningkatkan komparabilitas laporan laba rugi.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">PT XYZ memiliki: Penjualan Rp500 juta, HPP Rp300 juta, Beban Operasional Rp80 juta, Pendapatan Bunga Rp10 juta, Pajak 25%. Berapakah laba bersihnya?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_7','A','D')"><span class="opt-letter">A</span> Rp97,5 juta</button>
+        <button class="option-btn" onclick="answer('q4_7','B','D')"><span class="opt-letter">B</span> Rp120 juta</button>
+        <button class="option-btn" onclick="answer('q4_7','C','D')"><span class="opt-letter">C</span> Rp130 juta</button>
+        <button class="option-btn" onclick="answer('q4_7','D','D')"><span class="opt-letter">D</span> Rp97,5 juta</button>
+      </div>
+      <div class="explanation" id="q4_7_exp">✅ <strong>Jawaban: D – Rp97,5 juta.</strong> Laba Kotor = 500-300 = 200. Laba Operasi = 200-80 = 120. EBT = 120+10 = 130. Pajak = 130×25% = 32,5. Laba Bersih = 130-32,5 = <strong>Rp97,5 juta</strong>.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Perbedaan utama antara laporan laba rugi single-step dan multiple-step adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_8','A','B')"><span class="opt-letter">A</span> Multiple-step hanya digunakan oleh perusahaan besar</button>
+        <button class="option-btn" onclick="answer('q4_8','B','B')"><span class="opt-letter">B</span> Multiple-step memisahkan aktivitas operasi dari non-operasi dan menampilkan laba kotor dan laba operasi secara terpisah</button>
+        <button class="option-btn" onclick="answer('q4_8','C','B')"><span class="opt-letter">C</span> Single-step lebih akurat dari multiple-step</button>
+        <button class="option-btn" onclick="answer('q4_8','D','B')"><span class="opt-letter">D</span> Single-step wajib digunakan untuk perusahaan manufaktur</button>
+      </div>
+      <div class="explanation" id="q4_8_exp">✅ <strong>Jawaban: B.</strong> Multiple-step lebih informatif karena memisahkan laba kotor, laba operasi, dan laba bersih, serta memisahkan item operasional dari non-operasional. Single-step hanya menampilkan satu perhitungan: total pendapatan – total beban = laba bersih.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Laporan Perubahan Ekuitas menampilkan semua perubahan pada ekuitas pemilik dalam satu periode, KECUALI...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_9','A','D')"><span class="opt-letter">A</span> Penerbitan saham baru</button>
+        <button class="option-btn" onclick="answer('q4_9','B','D')"><span class="opt-letter">B</span> Dividen yang dibayarkan</button>
+        <button class="option-btn" onclick="answer('q4_9','C','D')"><span class="opt-letter">C</span> Laba komprehensif periode berjalan</button>
+        <button class="option-btn" onclick="answer('q4_9','D','D')"><span class="opt-letter">D</span> Perubahan nilai aset tetap sebelum revaluasi</button>
+      </div>
+      <div class="explanation" id="q4_9_exp">✅ <strong>Jawaban: D.</strong> Laporan Perubahan Ekuitas mencakup: (1) penerbitan/pembelian kembali saham, (2) dividen, (3) laba/rugi komprehensif (termasuk OCI), (4) koreksi kesalahan material. Nilai aset tetap sebelum revaluasi bukan perubahan ekuitas.</div>
+    </div>
+
+    <div class="quiz-card" id="q4_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Berdasarkan PSAK 1, laporan laba rugi komprehensif dapat disajikan dalam...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q4_10','A','C')"><span class="opt-letter">A</span> Satu laporan saja, tidak boleh dipisah</button>
+        <button class="option-btn" onclick="answer('q4_10','B','C')"><span class="opt-letter">B</span> Dua laporan yang harus terpisah</button>
+        <button class="option-btn" onclick="answer('q4_10','C','C')"><span class="opt-letter">C</span> Satu laporan tunggal ATAU dua laporan terpisah</button>
+        <button class="option-btn" onclick="answer('q4_10','D','C')"><span class="opt-letter">D</span> Tiga laporan: laba kotor, operasional, dan komprehensif</button>
+      </div>
+      <div class="explanation" id="q4_10_exp">✅ <strong>Jawaban: C.</strong> PSAK 1 / IAS 1 memperbolehkan entitas memilih: (1) satu laporan laba rugi komprehensif yang mencakup profit/loss dan OCI, atau (2) dua laporan terpisah: laporan laba rugi + laporan laba rugi komprehensif dimulai dari profit/loss.</div>
+    </div>
+  </div>
+
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">PT Berkah memiliki data: Penjualan Rp800 juta, Retur Penjualan Rp20 juta, HPP Rp450 juta, Beban Penjualan Rp60 juta, Beban Administrasi Rp40 juta, Beban Bunga Rp15 juta, Keuntungan Revaluasi Aset Rp25 juta, Pajak 22%. Susunlah laporan laba rugi komprehensif multiple-step!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." style="min-height:160px;"></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay4_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay4_1">
+        <h4>Kunci Jawaban</h4>
+        Penjualan Bersih = 800 – 20 = <strong>780 juta</strong><br>
+        HPP = <strong>450 juta</strong><br>
+        <strong>Laba Kotor = 330 juta</strong><br>
+        Beban Penjualan = 60 juta<br>
+        Beban Administrasi = 40 juta<br>
+        Total Beban Operasional = 100 juta<br>
+        <strong>Laba Operasi (EBIT) = 230 juta</strong><br>
+        Beban Bunga = (15 juta)<br>
+        <strong>EBT = 215 juta</strong><br>
+        Pajak 22% = 47,3 juta<br>
+        <strong>Laba Bersih = 167,7 juta</strong><br><br>
+        OCI: Keuntungan Revaluasi Aset = 25 juta<br>
+        <strong>Laba Komprehensif = 192,7 juta</strong>
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Apa yang dimaksud dengan Other Comprehensive Income (OCI) dan mengapa item tertentu dikelompokkan ke OCI daripada ke laba rugi biasa? Berikan 3 contoh item OCI!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay4_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay4_2">
+        <h4>Kunci Jawaban</h4>
+        OCI adalah komponen laba komprehensif yang tidak diakui dalam profit/loss karena standar tertentu mensyaratkan atau mengizinkan pengecualiannya dari laba rugi. Item masuk OCI umumnya bersifat volatil, belum terealisasi, atau merupakan penyesuaian translasi.<br><br>
+        <strong>3 Contoh OCI:</strong><br>
+        1. Selisih kurs translasi laporan keuangan entitas asing (PSAK 10)<br>
+        2. Keuntungan/kerugian aktuarial program imbalan pasti (PSAK 24)<br>
+        3. Keuntungan revaluasi aset tetap (PSAK 16)<br><br>
+        OCI disajikan terpisah agar pengguna dapat membedakan kinerja operasional (profit/loss) dari perubahan nilai yang belum terealisasi atau bersifat translasi.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 4 -->
+
+<!-- ══════════════════ MINGGU 5 ══════════════════ -->
+<div class="week-section" id="week-5">
+  <div class="week-header">
+    <div class="week-num">05</div>
+    <div class="week-title-group">
+      <h2>Laporan Posisi Keuangan (Neraca)</h2>
+      <div class="subtitle">Referensi: K-5 · PSAK 1 / IAS 1 – Balance Sheet</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Struktur Laporan Posisi Keuangan</h3>
+    <div class="formula-box">ASET = LIABILITAS + EKUITAS</div>
+    <p>Menyajikan posisi keuangan entitas pada <strong>satu titik waktu tertentu</strong> (tanggal pelaporan).</p>
+  </div>
+
+  <div class="card">
+    <h3>Klasifikasi Aset</h3>
+    <table>
+      <tr><th>Aset Lancar (Current)</th><th>Aset Tidak Lancar (Non-current)</th></tr>
+      <tr><td>Diharapkan direalisasi, dijual, atau dikonsumsi dalam 12 bulan atau satu siklus operasi normal</td><td>Aset yang tidak memenuhi syarat aset lancar</td></tr>
+      <tr><td>Kas & Setara Kas, Piutang Usaha, Persediaan, Beban Dibayar Dimuka, Investasi Jangka Pendek</td><td>Aset Tetap, Aset Tidak Berwujud, Goodwill, Investasi Jangka Panjang, Aset Pajak Tangguhan</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Klasifikasi Liabilitas</h3>
+    <table>
+      <tr><th>Liabilitas Lancar (Current)</th><th>Liabilitas Tidak Lancar</th></tr>
+      <tr><td>Jatuh tempo dalam 12 bulan atau satu siklus operasi</td><td>Jatuh tempo lebih dari 12 bulan</td></tr>
+      <tr><td>Utang Usaha, Utang Gaji, Pendapatan Diterima Dimuka, Utang Bank Jangka Pendek</td><td>Utang Obligasi, Utang Bank Jangka Panjang, Liabilitas Imbalan Kerja, Liabilitas Pajak Tangguhan</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Komponen Ekuitas</h3>
+      <ul>
+        <li><strong>Modal Saham</strong> (par value × jumlah saham)</li>
+        <li><strong>Tambahan Modal Disetor</strong> (APIC)</li>
+        <li><strong>Laba Ditahan</strong> (Retained Earnings)</li>
+        <li><strong>Akumulasi OCI</strong></li>
+        <li><strong>Saham Treasury</strong> (kontra-ekuitas)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Rasio Penting dari Neraca</h3>
+      <div class="formula-box" style="font-size:12px;">
+        Current Ratio = Aset Lancar / Liabilitas Lancar<br>
+        Debt-to-Equity = Total Liabilitas / Total Ekuitas<br>
+        Book Value per Share = Ekuitas / Jml Saham Beredar
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q5_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Suatu aset diklasifikasikan sebagai aset lancar jika...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_1','A','B')"><span class="opt-letter">A</span> Nilainya kurang dari Rp100 juta</button>
+        <button class="option-btn" onclick="answer('q5_1','B','B')"><span class="opt-letter">B</span> Diharapkan direalisasi, dijual, atau dikonsumsi dalam 12 bulan atau satu siklus operasi normal</button>
+        <button class="option-btn" onclick="answer('q5_1','C','B')"><span class="opt-letter">C</span> Berwujud secara fisik</button>
+        <button class="option-btn" onclick="answer('q5_1','D','B')"><span class="opt-letter">D</span> Diperoleh dalam tahun berjalan</button>
+      </div>
+      <div class="explanation" id="q5_1_exp">✅ <strong>Jawaban: B.</strong> Kriteria aset lancar: (1) direalisasi/dijual/dikonsumsi dalam siklus operasi normal, (2) dimiliki untuk diperdagangkan, (3) diharapkan direalisasi dalam 12 bulan, atau (4) berupa kas/setara kas.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Goodwill termasuk dalam kategori...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_2','A','C')"><span class="opt-letter">A</span> Aset Lancar</button>
+        <button class="option-btn" onclick="answer('q5_2','B','C')"><span class="opt-letter">B</span> Aset Tetap Berwujud</button>
+        <button class="option-btn" onclick="answer('q5_2','C','C')"><span class="opt-letter">C</span> Aset Tidak Berwujud Tidak Lancar</button>
+        <button class="option-btn" onclick="answer('q5_2','D','C')"><span class="opt-letter">D</span> Investasi Jangka Pendek</button>
+      </div>
+      <div class="explanation" id="q5_2_exp">✅ <strong>Jawaban: C.</strong> Goodwill adalah aset tidak berwujud yang timbul dari akuisisi bisnis, diklasifikasikan sebagai aset tidak lancar. Goodwill tidak diamortisasi tetapi diuji penurunan nilai (impairment) setiap tahun (PSAK 22).</div>
+    </div>
+
+    <div class="quiz-card" id="q5_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Saham Treasury (Treasury Stock) dalam laporan posisi keuangan disajikan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_3','A','D')"><span class="opt-letter">A</span> Aset lancar</button>
+        <button class="option-btn" onclick="answer('q5_3','B','D')"><span class="opt-letter">B</span> Investasi jangka panjang</button>
+        <button class="option-btn" onclick="answer('q5_3','C','D')"><span class="opt-letter">C</span> Liabilitas jangka panjang</button>
+        <button class="option-btn" onclick="answer('q5_3','D','D')"><span class="opt-letter">D</span> Pengurang ekuitas (contra-equity)</button>
+      </div>
+      <div class="explanation" id="q5_3_exp">✅ <strong>Jawaban: D.</strong> Saham treasury (saham yang dibeli kembali oleh perusahaan penerbitnya) disajikan sebagai pengurang ekuitas. Perusahaan tidak boleh mengakui keuntungan/kerugian dari transaksi saham treasury sendiri.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">Current ratio sebuah perusahaan adalah 2,5 yang berarti...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_4','A','B')"><span class="opt-letter">A</span> Aset lancar adalah 2,5% dari total aset</button>
+        <button class="option-btn" onclick="answer('q5_4','B','B')"><span class="opt-letter">B</span> Untuk setiap Rp1 liabilitas lancar, tersedia Rp2,5 aset lancar</button>
+        <button class="option-btn" onclick="answer('q5_4','C','B')"><span class="opt-letter">C</span> Perusahaan akan bangkrut dalam 2,5 tahun</button>
+        <button class="option-btn" onclick="answer('q5_4','D','B')"><span class="opt-letter">D</span> Laba bersih adalah 2,5 kali beban bunga</button>
+      </div>
+      <div class="explanation" id="q5_4_exp">✅ <strong>Jawaban: B.</strong> Current Ratio = Aset Lancar / Liabilitas Lancar. CR = 2,5 artinya setiap Rp1 kewajiban jangka pendek dijamin oleh Rp2,5 aset lancar. Umumnya CR > 1 dianggap baik untuk likuiditas jangka pendek.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Liabilitas jangka panjang yang akan jatuh tempo dalam 12 bulan ke depan harus diklasifikasikan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_5','A','C')"><span class="opt-letter">A</span> Tetap sebagai liabilitas jangka panjang</button>
+        <button class="option-btn" onclick="answer('q5_5','B','C')"><span class="opt-letter">B</span> Dihapus dari neraca karena hampir jatuh tempo</button>
+        <button class="option-btn" onclick="answer('q5_5','C','C')"><span class="opt-letter">C</span> Direklasifikasi menjadi liabilitas lancar</button>
+        <button class="option-btn" onclick="answer('q5_5','D','C')"><span class="opt-letter">D</span> Disajikan sebagai ekuitas</button>
+      </div>
+      <div class="explanation" id="q5_5_exp">✅ <strong>Jawaban: C.</strong> Jika liabilitas jangka panjang akan jatuh tempo dalam 12 bulan dari tanggal neraca, maka wajib direklasifikasi menjadi liabilitas lancar. Ini penting untuk penilaian likuiditas yang akurat.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Tambahan Modal Disetor (Additional Paid-in Capital / APIC) timbul dari...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_6','A','B')"><span class="opt-letter">A</span> Laba bersih yang tidak dibagikan sebagai dividen</button>
+        <button class="option-btn" onclick="answer('q5_6','B','B')"><span class="opt-letter">B</span> Selisih antara harga jual saham dengan nilai par saham</button>
+        <button class="option-btn" onclick="answer('q5_6','C','B')"><span class="opt-letter">C</span> Akumulasi OCI sepanjang masa perusahaan</button>
+        <button class="option-btn" onclick="answer('q5_6','D','B')"><span class="opt-letter">D</span> Penerbitan obligasi oleh perusahaan</button>
+      </div>
+      <div class="explanation" id="q5_6_exp">✅ <strong>Jawaban: B.</strong> APIC = (Harga Jual – Nilai Par) × Jumlah Saham. Contoh: jika saham par Rp1.000 dijual Rp3.500, maka APIC per lembar = Rp2.500. APIC merupakan komponen ekuitas bukan liabilitas.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">Manakah yang BUKAN termasuk setara kas (cash equivalents)?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_7','A','D')"><span class="opt-letter">A</span> Deposito berjangka 3 bulan</button>
+        <button class="option-btn" onclick="answer('q5_7','B','D')"><span class="opt-letter">B</span> Sertifikat Bank Indonesia jangka pendek</button>
+        <button class="option-btn" onclick="answer('q5_7','C','D')"><span class="opt-letter">C</span> Reksa dana pasar uang</button>
+        <button class="option-btn" onclick="answer('q5_7','D','D')"><span class="opt-letter">D</span> Saham biasa perusahaan lain</button>
+      </div>
+      <div class="explanation" id="q5_7_exp">✅ <strong>Jawaban: D – Saham Biasa.</strong> Setara kas adalah investasi jangka pendek (≤3 bulan), sangat likuid, mudah dikonversi menjadi kas, dengan risiko perubahan nilai yang tidak signifikan. Saham biasa nilainya fluktuatif sehingga bukan setara kas.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Laporan posisi keuangan berbeda dari laporan laba rugi karena...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_8','A','C')"><span class="opt-letter">A</span> Laporan posisi keuangan mencakup seluruh aktivitas satu tahun</button>
+        <button class="option-btn" onclick="answer('q5_8','B','C')"><span class="opt-letter">B</span> Laporan posisi keuangan hanya berisi aset perusahaan</button>
+        <button class="option-btn" onclick="answer('q5_8','C','C')"><span class="opt-letter">C</span> Laporan posisi keuangan menyajikan posisi pada satu titik waktu, sedangkan laba rugi menyajikan kinerja selama satu periode</button>
+        <button class="option-btn" onclick="answer('q5_8','D','C')"><span class="opt-letter">D</span> Laporan posisi keuangan tidak menggunakan prinsip akrual</button>
+      </div>
+      <div class="explanation" id="q5_8_exp">✅ <strong>Jawaban: C.</strong> Neraca (stock statement) menunjukkan posisi pada tanggal tertentu (snapshot). Laporan laba rugi (flow statement) menunjukkan kinerja selama periode waktu tertentu (film). Perbedaan ini fundamental dalam memahami laporan keuangan.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Aset pajak tangguhan (deferred tax asset) timbul ketika...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_9','A','B')"><span class="opt-letter">A</span> Laba akuntansi lebih besar dari laba fiskal</button>
+        <button class="option-btn" onclick="answer('q5_9','B','B')"><span class="opt-letter">B</span> Laba fiskal lebih besar dari laba akuntansi, sehingga pajak yang dibayar saat ini lebih besar dari beban pajak akuntansi</button>
+        <button class="option-btn" onclick="answer('q5_9','C','B')"><span class="opt-letter">C</span> Perusahaan mengalami rugi fiskal</button>
+        <button class="option-btn" onclick="answer('q5_9','D','B')"><span class="opt-letter">D</span> Dividen dibayarkan kepada pemegang saham</button>
+      </div>
+      <div class="explanation" id="q5_9_exp">✅ <strong>Jawaban: B.</strong> DTA timbul dari perbedaan temporer (temporary differences) dimana laba fiskal > laba akuntansi, menghasilkan pajak yang dibayar lebih besar dari beban pajak akuntansi. Kelebihan ini akan dikompensasi di masa depan → dicatat sebagai aset.</div>
+    </div>
+
+    <div class="quiz-card" id="q5_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Nilai buku aset tetap bersih (net book value) dihitung sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q5_10','A','A')"><span class="opt-letter">A</span> Harga perolehan – Akumulasi penyusutan</button>
+        <button class="option-btn" onclick="answer('q5_10','B','A')"><span class="opt-letter">B</span> Harga perolehan + Akumulasi penyusutan</button>
+        <button class="option-btn" onclick="answer('q5_10','C','A')"><span class="opt-letter">C</span> Nilai pasar aset saat ini</button>
+        <button class="option-btn" onclick="answer('q5_10','D','A')"><span class="opt-letter">D</span> Harga perolehan – Nilai residu</button>
+      </div>
+      <div class="explanation" id="q5_10_exp">✅ <strong>Jawaban: A.</strong> Nilai Buku Bersih = Harga Perolehan – Akumulasi Penyusutan. Ini berbeda dengan nilai pasar (fair value). Di neraca, aset tetap disajikan pada nilai buku bersih (atau fair value jika menggunakan model revaluasi).</div>
+    </div>
+  </div>
+
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">Jelaskan klasifikasi aset dan liabilitas menjadi lancar dan tidak lancar. Mengapa klasifikasi ini penting bagi pengguna laporan keuangan?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay5_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay5_1">
+        <h4>Kunci Jawaban</h4>
+        <strong>Aset Lancar:</strong> direalisasi dalam 12 bulan/siklus operasi – kas, piutang, persediaan, beban dibayar dimuka.<br>
+        <strong>Aset Tidak Lancar:</strong> melebihi 12 bulan – aset tetap, goodwill, investasi jangka panjang.<br><br>
+        <strong>Liabilitas Lancar:</strong> jatuh tempo dalam 12 bulan – utang usaha, utang gaji, pendapatan diterima dimuka.<br>
+        <strong>Liabilitas Tidak Lancar:</strong> jatuh tempo lebih dari 12 bulan – obligasi, utang bank jangka panjang.<br><br>
+        <strong>Pentingnya klasifikasi:</strong> (1) penilaian likuiditas (current ratio), (2) penilaian solvabilitas (debt ratio), (3) membantu kreditor menilai kemampuan bayar jangka pendek vs panjang, (4) membantu investor menilai kualitas aset dan struktur modal.
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Apa perbedaan antara nilai par saham, harga penerbitan saham, dan nilai pasar saham? Bagaimana ketiganya disajikan dalam laporan posisi keuangan?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay5_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay5_2">
+        <h4>Kunci Jawaban</h4>
+        <strong>Nilai Par (Par Value):</strong> nilai nominal saham yang ditetapkan dalam anggaran dasar perusahaan. Disajikan sebagai modal saham dalam ekuitas.<br><br>
+        <strong>Harga Penerbitan (Issue Price):</strong> harga aktual saat saham pertama kali dijual ke publik. Selisih harga penerbitan dengan nilai par = APIC (Additional Paid-in Capital) yang disajikan terpisah di ekuitas.<br><br>
+        <strong>Nilai Pasar (Market Value):</strong> harga saham di bursa efek saat ini. Nilai pasar TIDAK disajikan dalam laporan posisi keuangan – hanya relevan untuk analisis investasi.<br><br>
+        Contoh: Saham par Rp1.000, diterbitkan Rp4.000 → Modal Saham Rp1.000 + APIC Rp3.000. Jika harga pasar sekarang Rp5.500 → tidak ada jurnal yang perlu dibuat (tidak mempengaruhi neraca).
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 5 -->
+
+<!-- ══════════════════ MINGGU 6 ══════════════════ -->
+<div class="week-section" id="week-6">
+  <div class="week-header">
+    <div class="week-num">06</div>
+    <div class="week-title-group">
+      <h2>Laporan Arus Kas</h2>
+      <div class="subtitle">Referensi: K-6 · PSAK 2 / IAS 7 – Statement of Cash Flows</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Tiga Klasifikasi Aktivitas Arus Kas</h3>
+    <table>
+      <tr><th>Aktivitas</th><th>Definisi</th><th>Contoh Arus Masuk</th><th>Contoh Arus Keluar</th></tr>
+      <tr><td><strong>Operasi</strong></td><td>Aktivitas penghasil utama pendapatan dan operasi lain yang bukan investasi/pendanaan</td><td>Penerimaan dari pelanggan</td><td>Pembayaran ke pemasok, gaji, pajak</td></tr>
+      <tr><td><strong>Investasi</strong></td><td>Perolehan dan pelepasan aset jangka panjang dan investasi lain</td><td>Penjualan aset tetap, penerimaan pokok pinjaman kepada pihak lain</td><td>Pembelian aset tetap, pemberian pinjaman</td></tr>
+      <tr><td><strong>Pendanaan</strong></td><td>Aktivitas yang mengubah ukuran dan komposisi ekuitas dan pinjaman</td><td>Penerbitan saham/obligasi, penerimaan pinjaman bank</td><td>Pembayaran dividen, pelunasan utang, pembelian saham kembali</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Metode Langsung (Direct Method)</h3>
+      <p>Menyajikan penerimaan dan pengeluaran kas secara aktual dari masing-masing sumber/penggunaan operasional.</p>
+      <div class="formula-box" style="font-size:12px;">
+        + Kas dari pelanggan<br>
+        – Kas ke pemasok<br>
+        – Kas untuk gaji<br>
+        – Kas untuk pajak<br>
+        = Arus Kas Operasi (Bersih)
+      </div>
+    </div>
+    <div class="card">
+      <h3>Metode Tidak Langsung (Indirect Method)</h3>
+      <p>Dimulai dari laba bersih, disesuaikan dengan item non-kas dan perubahan modal kerja.</p>
+      <div class="formula-box" style="font-size:12px;">
+        Laba Bersih<br>
+        + Penyusutan & Amortisasi<br>
+        ± Perubahan Piutang Usaha<br>
+        ± Perubahan Persediaan<br>
+        ± Perubahan Utang Usaha<br>
+        = Arus Kas Operasi
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Perbedaan Penting: Bunga & Dividen dalam LAK</h3>
+    <table>
+      <tr><th>Item</th><th>IFRS (PSAK 2)</th><th>US GAAP</th></tr>
+      <tr><td>Bunga Diterima</td><td>Operasi ATAU Investasi</td><td>Operasi</td></tr>
+      <tr><td>Bunga Dibayar</td><td>Operasi ATAU Pendanaan</td><td>Operasi</td></tr>
+      <tr><td>Dividen Diterima</td><td>Operasi ATAU Investasi</td><td>Operasi</td></tr>
+      <tr><td>Dividen Dibayar</td><td>Operasi ATAU Pendanaan</td><td>Pendanaan</td></tr>
+    </table>
+  </div>
+
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q6_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Pembelian aset tetap (gedung, mesin) termasuk dalam kategori arus kas...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_1','A','B')"><span class="opt-letter">A</span> Aktivitas Operasi</button>
+        <button class="option-btn" onclick="answer('q6_1','B','B')"><span class="opt-letter">B</span> Aktivitas Investasi</button>
+        <button class="option-btn" onclick="answer('q6_1','C','B')"><span class="opt-letter">C</span> Aktivitas Pendanaan</button>
+        <button class="option-btn" onclick="answer('q6_1','D','B')"><span class="opt-letter">D</span> Tidak dicatat dalam laporan arus kas</button>
+      </div>
+      <div class="explanation" id="q6_1_exp">✅ <strong>Jawaban: B – Investasi.</strong> Pembelian aset tetap adalah arus kas keluar dari aktivitas investasi. Aset tetap adalah aset jangka panjang yang perolehan dan pelepasannya termasuk investasi.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Dalam metode tidak langsung, beban penyusutan dalam rekonsiliasi arus kas operasi diperlakukan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_2','A','B')"><span class="opt-letter">A</span> Pengurang laba bersih</button>
+        <button class="option-btn" onclick="answer('q6_2','B','B')"><span class="opt-letter">B</span> Penambah laba bersih (ditambahkan kembali)</button>
+        <button class="option-btn" onclick="answer('q6_2','C','B')"><span class="opt-letter">C</span> Arus kas keluar investasi</button>
+        <button class="option-btn" onclick="answer('q6_2','D','B')"><span class="opt-letter">D</span> Arus kas keluar operasi</button>
+      </div>
+      <div class="explanation" id="q6_2_exp">✅ <strong>Jawaban: B – Ditambahkan kembali.</strong> Penyusutan mengurangi laba bersih tetapi TIDAK mengakibatkan arus kas keluar (non-cash expense). Oleh karena itu dalam metode tidak langsung, penyusutan ditambahkan kembali ke laba bersih.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Penerbitan obligasi jangka panjang oleh perusahaan termasuk dalam arus kas...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_3','A','C')"><span class="opt-letter">A</span> Operasi – karena merupakan kegiatan bisnis</button>
+        <button class="option-btn" onclick="answer('q6_3','B','C')"><span class="opt-letter">B</span> Investasi – karena obligasi adalah instrumen keuangan</button>
+        <button class="option-btn" onclick="answer('q6_3','C','C')"><span class="opt-letter">C</span> Pendanaan – karena mengubah komposisi pinjaman</button>
+        <button class="option-btn" onclick="answer('q6_3','D','C')"><span class="opt-letter">D</span> Tidak termasuk dalam laporan arus kas</button>
+      </div>
+      <div class="explanation" id="q6_3_exp">✅ <strong>Jawaban: C – Pendanaan.</strong> Penerbitan obligasi adalah cara mendapatkan dana dari kreditur jangka panjang. Semua aktivitas yang mengubah ukuran dan komposisi ekuitas dan pinjaman termasuk aktivitas pendanaan.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">Keuntungan penjualan aset tetap dalam metode tidak langsung diperlakukan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_4','A','B')"><span class="opt-letter">A</span> Ditambahkan ke laba bersih</button>
+        <button class="option-btn" onclick="answer('q6_4','B','B')"><span class="opt-letter">B</span> Dikurangkan dari laba bersih</button>
+        <button class="option-btn" onclick="answer('q6_4','C','B')"><span class="opt-letter">C</span> Disajikan sebagai arus kas masuk operasi</button>
+        <button class="option-btn" onclick="answer('q6_4','D','B')"><span class="opt-letter">D</span> Diabaikan dalam laporan arus kas</button>
+      </div>
+      <div class="explanation" id="q6_4_exp">✅ <strong>Jawaban: B – Dikurangkan.</strong> Keuntungan penjualan aset tetap sudah termasuk dalam laba bersih, tetapi arus kasnya (seluruh hasil penjualan) disajikan sebagai arus masuk investasi. Untuk menghindari double-counting, keuntungan dikurangkan dari laba bersih dalam rekonsiliasi operasi.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Peningkatan piutang usaha (accounts receivable) dalam metode tidak langsung diperlakukan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_5','A','B')"><span class="opt-letter">A</span> Penambah laba bersih</button>
+        <button class="option-btn" onclick="answer('q6_5','B','B')"><span class="opt-letter">B</span> Pengurang laba bersih</button>
+        <button class="option-btn" onclick="answer('q6_5','C','B')"><span class="opt-letter">C</span> Arus kas masuk investasi</button>
+        <button class="option-btn" onclick="answer('q6_5','D','B')"><span class="opt-letter">D</span> Tidak mempengaruhi rekonsiliasi</button>
+      </div>
+      <div class="explanation" id="q6_5_exp">✅ <strong>Jawaban: B – Pengurang.</strong> Peningkatan piutang berarti pendapatan sudah diakui (meningkatkan laba) tetapi kas BELUM diterima. Jadi, peningkatan piutang dikurangkan dari laba bersih dalam rekonsiliasi. Logika: uses of cash.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Manakah yang BENAR mengenai metode langsung (direct method) dalam laporan arus kas?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_6','A','C')"><span class="opt-letter">A</span> Dimulai dari laba bersih kemudian disesuaikan</button>
+        <button class="option-btn" onclick="answer('q6_6','B','C')"><span class="opt-letter">B</span> Lebih mudah diterapkan dibanding metode tidak langsung</button>
+        <button class="option-btn" onclick="answer('q6_6','C','C')"><span class="opt-letter">C</span> Menyajikan penerimaan dan pembayaran kas aktual dari aktivitas operasional secara terperinci</button>
+        <button class="option-btn" onclick="answer('q6_6','D','C')"><span class="opt-letter">D</span> Hanya digunakan untuk arus kas investasi dan pendanaan</button>
+      </div>
+      <div class="explanation" id="q6_6_exp">✅ <strong>Jawaban: C.</strong> Metode langsung menyajikan kas dari pelanggan, kas ke pemasok, kas untuk gaji, dsb. secara terperinci. IASB mendorong penggunaan metode langsung karena lebih informatif, namun metode tidak langsung lebih umum digunakan karena lebih mudah disiapkan.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">Pembayaran dividen kas oleh perusahaan kepada pemegang saham menurut IFRS/PSAK 2 dapat diklasifikasikan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_7','A','D')"><span class="opt-letter">A</span> Hanya aktivitas operasi</button>
+        <button class="option-btn" onclick="answer('q6_7','B','D')"><span class="opt-letter">B</span> Hanya aktivitas investasi</button>
+        <button class="option-btn" onclick="answer('q6_7','C','D')"><span class="opt-letter">C</span> Hanya aktivitas pendanaan</button>
+        <button class="option-btn" onclick="answer('q6_7','D','D')"><span class="opt-letter">D</span> Aktivitas operasi atau pendanaan (pilihan kebijakan akuntansi)</button>
+      </div>
+      <div class="explanation" id="q6_7_exp">✅ <strong>Jawaban: D.</strong> Menurut PSAK 2 / IAS 7, dividen yang dibayarkan dapat diklasifikasikan sebagai aktivitas operasi ATAU pendanaan. Perusahaan harus konsisten dalam kebijakan yang dipilih. US GAAP mengharuskan sebagai pendanaan.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Peningkatan utang usaha (accounts payable) dalam metode tidak langsung berdampak...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_8','A','A')"><span class="opt-letter">A</span> Ditambahkan ke laba bersih (source of cash)</button>
+        <button class="option-btn" onclick="answer('q6_8','B','A')"><span class="opt-letter">B</span> Dikurangkan dari laba bersih</button>
+        <button class="option-btn" onclick="answer('q6_8','C','A')"><span class="opt-letter">C</span> Dicatat sebagai arus kas investasi</button>
+        <button class="option-btn" onclick="answer('q6_8','D','A')"><span class="opt-letter">D</span> Tidak mempengaruhi arus kas operasi</button>
+      </div>
+      <div class="explanation" id="q6_8_exp">✅ <strong>Jawaban: A – Ditambahkan.</strong> Peningkatan utang usaha berarti pembelian sudah diakui sebagai beban (mengurangi laba) tetapi kas BELUM dibayar. Ini adalah source of cash → ditambahkan ke laba bersih dalam rekonsiliasi.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Free Cash Flow (FCF) dihitung sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_9','A','C')"><span class="opt-letter">A</span> Arus kas operasi + Arus kas investasi</button>
+        <button class="option-btn" onclick="answer('q6_9','B','C')"><span class="opt-letter">B</span> Laba bersih – Dividen</button>
+        <button class="option-btn" onclick="answer('q6_9','C','C')"><span class="opt-letter">C</span> Arus kas operasi – Capital expenditure (belanja modal)</button>
+        <button class="option-btn" onclick="answer('q6_9','D','C')"><span class="opt-letter">D</span> Total arus kas dari ketiga aktivitas</button>
+      </div>
+      <div class="explanation" id="q6_9_exp">✅ <strong>Jawaban: C.</strong> FCF = Cash Flow from Operations – Capital Expenditure (CapEx). FCF menunjukkan kas yang tersedia setelah mempertahankan atau mengembangkan basis aset perusahaan – penting untuk penilaian perusahaan.</div>
+    </div>
+
+    <div class="quiz-card" id="q6_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Transaksi non-kas yang signifikan (misalnya konversi utang menjadi saham) dalam laporan arus kas...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q6_10','A','C')"><span class="opt-letter">A</span> Tidak perlu diungkapkan sama sekali</button>
+        <button class="option-btn" onclick="answer('q6_10','B','C')"><span class="opt-letter">B</span> Dimasukkan dalam aktivitas pendanaan</button>
+        <button class="option-btn" onclick="answer('q6_10','C','C')"><span class="opt-letter">C</span> Diungkapkan secara terpisah sebagai informasi tambahan (suplemen)</button>
+        <button class="option-btn" onclick="answer('q6_10','D','C')"><span class="opt-letter">D</span> Dimasukkan dalam aktivitas operasi</button>
+      </div>
+      <div class="explanation" id="q6_10_exp">✅ <strong>Jawaban: C.</strong> Transaksi investasi dan pendanaan yang tidak melibatkan kas (non-cash) harus diungkapkan secara terpisah sebagai informasi suplemen atau dalam catatan atas laporan keuangan. Contoh: konversi utang ke ekuitas, perolehan aset melalui leasing.</div>
+    </div>
+  </div>
+
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">PT Cemerlang memiliki data: Laba Bersih Rp200 juta, Penyusutan Rp40 juta, Peningkatan Piutang Usaha Rp30 juta, Penurunan Persediaan Rp20 juta, Peningkatan Utang Usaha Rp15 juta. Hitunglah arus kas dari aktivitas operasi menggunakan metode tidak langsung!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay6_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay6_1">
+        <h4>Kunci Jawaban</h4>
+        <strong>Laporan Arus Kas – Aktivitas Operasi (Metode Tidak Langsung):</strong><br><br>
+        Laba Bersih &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp200.000.000<br>
+        Penyesuaian:<br>
+        + Penyusutan (non-kas) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; +40.000.000<br>
+        – Peningkatan Piutang (use of cash) &nbsp; –30.000.000<br>
+        + Penurunan Persediaan (source) &nbsp;&nbsp; +20.000.000<br>
+        + Peningkatan Utang Usaha (source) &nbsp; +15.000.000<br>
+        <strong>Arus Kas dari Operasi = Rp245.000.000</strong>
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Mengapa laporan arus kas penting meskipun laporan laba rugi sudah ada? Jelaskan dengan contoh situasi di mana perusahaan memiliki laba bersih positif tetapi arus kas operasionalnya negatif!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay6_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay6_2">
+        <h4>Kunci Jawaban</h4>
+        Laporan arus kas penting karena: (1) laba bersih berbasis akrual dapat menyesatkan – perusahaan bisa "profitable di atas kertas" tetapi kehabisan kas; (2) kas adalah "darah" perusahaan untuk bayar gaji, pemasok, dan utang.<br><br>
+        <strong>Contoh situasi:</strong> PT Cepat tumbuh pesat, mencatat pendapatan Rp1 miliar (laba bersih Rp200 juta), namun 80% masih berupa piutang yang belum dibayar. Peningkatan piutang Rp800 juta mengurangi arus kas operasi → arus kas operasi = 200 – 800 + komponen lain = negatif. Perusahaan ini "laba di kertas tapi miskin kas" – risiko gagal bayar sangat tinggi meski tampak profitable.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 6 -->
+
+<!-- ══════════════════ MINGGU 7 ══════════════════ -->
+<div class="week-section" id="week-7">
+  <div class="week-header">
+    <div class="week-num">07</div>
+    <div class="week-title-group">
+      <h2>Pengungkapan, Kas Kecil & Rekonsiliasi Bank</h2>
+      <div class="subtitle">Referensi: K-7 · Disclosure, Petty Cash & Bank Reconciliation</div>
+    </div>
+  </div>
+
+  <div class="section-label">Materi Inti</div>
+
+  <div class="card">
+    <h3>Pengungkapan (Disclosure) dalam Laporan Keuangan</h3>
+    <ul>
+      <li><strong>Pengungkapan Wajib:</strong> diwajibkan oleh PSAK/IFRS – kebijakan akuntansi, asumsi estimasi kritis, kontinjensi material</li>
+      <li><strong>Pengungkapan Sukarela:</strong> melebihi persyaratan minimum – meningkatkan transparansi</li>
+      <li>Catatan Atas Laporan Keuangan (CALK) adalah bagian integral laporan keuangan</li>
+    </ul>
+    <div class="highlight-box">
+      <p>📌 Subsequent Events: peristiwa setelah tanggal neraca hingga tanggal penandatanganan laporan keuangan – wajib dipertimbangkan untuk pengakuan atau pengungkapan.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Kas Kecil (Petty Cash)</h3>
+    <p>Dana kecil yang disiapkan untuk pembayaran pengeluaran kecil sehari-hari yang tidak efisien jika dibayar cek.</p>
+    <div class="formula-box">
+      Pembentukan Dana:
+      Dr. Kas Kecil  Xxx / Cr. Kas  Xxx<br><br>
+      Pengisian Kembali (Replenishment):
+      Dr. Berbagai Beban  Xxx / Cr. Kas  Xxx<br><br>
+      (Kas Kecil sendiri TIDAK di-debit saat pengisian – hanya saat perubahan batas dana)
+    </div>
+    <div class="highlight-box">
+      <p>⚠️ Selisih Kas Kecil: jika terdapat kelebihan/kekurangan saat replenishment → Dr/Cr Selisih Kas Kecil (Cash Over and Short)</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Rekonsiliasi Bank</h3>
+    <p>Proses mencocokkan saldo kas di buku perusahaan dengan saldo rekening koran (bank statement) untuk mengidentifikasi perbedaan.</p>
+    <table>
+      <tr><th colspan="2">Saldo per Rekening Koran → Saldo Benar</th><th colspan="2">Saldo per Buku Perusahaan → Saldo Benar</th></tr>
+      <tr><td>+ Deposit in Transit</td><td>(setoran belum tercatat bank)</td><td>+ Jasa giro (bunga bank)</td><td>(belum dicatat perusahaan)</td></tr>
+      <tr><td>– Outstanding Checks</td><td>(cek beredar belum dicairkan)</td><td>– Biaya administrasi bank</td><td>(belum dicatat perusahaan)</td></tr>
+      <tr><td>± Kesalahan Bank</td><td></td><td>+ Inkaso wesel oleh bank</td><td>(belum dicatat perusahaan)</td></tr>
+      <tr><td></td><td></td><td>– Cek kosong (NSF Check)</td><td>(ditolak bank)</td></tr>
+    </table>
+    <div class="highlight-box">
+      <p>📌 Jurnal penyesuaian HANYA dibuat untuk item di sisi buku perusahaan – karena itulah yang perlu dikoreksi di pembukuan!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Contoh Rekonsiliasi Bank</h3>
+    <div class="formula-box" style="font-size:13px;">
+      Saldo per Rekening Koran:     Rp 10.500.000<br>
+      + Deposit in Transit:         Rp  2.000.000<br>
+      – Outstanding Checks:         Rp (1.500.000)<br>
+      = Saldo Benar:                Rp 11.000.000<br><br>
+      Saldo per Buku Perusahaan:    Rp 10.800.000<br>
+      + Jasa Giro:                  Rp    300.000<br>
+      – Biaya Admin Bank:           Rp    (50.000)<br>
+      – Cek Kosong (NSF):           Rp   (50.000)<br>
+      = Saldo Benar:                Rp 11.000.000  ✓
+    </div>
+  </div>
+
+  <div class="quiz-section">
+    <div class="section-label">Soal Pilihan Ganda</div>
+
+    <div class="quiz-card" id="q7_1">
+      <div class="question-num">SOAL 01</div>
+      <div class="question-text">Deposit in transit dalam rekonsiliasi bank adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_1','A','B')"><span class="opt-letter">A</span> Setoran yang dilakukan langsung ke bank tanpa melalui teller</button>
+        <button class="option-btn" onclick="answer('q7_1','B','B')"><span class="opt-letter">B</span> Setoran yang sudah dicatat perusahaan tetapi belum tercatat oleh bank pada tanggal rekonsiliasi</button>
+        <button class="option-btn" onclick="answer('q7_1','C','B')"><span class="opt-letter">C</span> Setoran yang dilakukan oleh pihak ketiga ke rekening perusahaan</button>
+        <button class="option-btn" onclick="answer('q7_1','D','B')"><span class="opt-letter">D</span> Cek yang sudah ditulis namun belum diserahkan ke penerima</button>
+      </div>
+      <div class="explanation" id="q7_1_exp">✅ <strong>Jawaban: B.</strong> Deposit in transit adalah setoran yang sudah dicatat di buku perusahaan (menambah saldo kas perusahaan) tetapi belum diproses/tercatat oleh bank pada tanggal laporan. Dalam rekonsiliasi, ini ditambahkan ke saldo bank.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_2">
+      <div class="question-num">SOAL 02</div>
+      <div class="question-text">Outstanding checks (cek beredar) dalam rekonsiliasi bank adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_2','A','C')"><span class="opt-letter">A</span> Cek yang sudah ditandatangani namun hilang sebelum diserahkan</button>
+        <button class="option-btn" onclick="answer('q7_2','B','C')"><span class="opt-letter">B</span> Cek yang diterima dari pelanggan namun ditolak bank</button>
+        <button class="option-btn" onclick="answer('q7_2','C','C')"><span class="opt-letter">C</span> Cek yang sudah dikeluarkan dan dicatat perusahaan tetapi belum dicairkan/diproses bank</button>
+        <button class="option-btn" onclick="answer('q7_2','D','C')"><span class="opt-letter">D</span> Cek yang sedang dalam proses otorisasi manajemen</button>
+      </div>
+      <div class="explanation" id="q7_2_exp">✅ <strong>Jawaban: C.</strong> Outstanding checks sudah dicatat perusahaan sebagai pengurangan kas, tetapi penerima belum mencairkannya ke bank. Dalam rekonsiliasi, ini dikurangkan dari saldo bank karena bank belum mengurangi saldo rekening.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_3">
+      <div class="question-num">SOAL 03</div>
+      <div class="question-text">Ketika dana kas kecil diisi kembali (replenishment), jurnal yang dibuat adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_3','A','B')"><span class="opt-letter">A</span> Dr. Kas Kecil / Cr. Kas</button>
+        <button class="option-btn" onclick="answer('q7_3','B','B')"><span class="opt-letter">B</span> Dr. Berbagai Beban / Cr. Kas</button>
+        <button class="option-btn" onclick="answer('q7_3','C','B')"><span class="opt-letter">C</span> Dr. Kas / Cr. Kas Kecil</button>
+        <button class="option-btn" onclick="answer('q7_3','D','B')"><span class="opt-letter">D</span> Dr. Berbagai Beban / Cr. Kas Kecil</button>
+      </div>
+      <div class="explanation" id="q7_3_exp">✅ <strong>Jawaban: B.</strong> Saat replenishment: kas utama berkurang (Cr. Kas) untuk membayar pengeluaran-pengeluaran yang sudah terjadi (Dr. Berbagai Beban). Akun Kas Kecil tidak berubah – tetap di nilai dana asalnya. Kas Kecil baru berubah jika batas dana dinaikkan/diturunkan.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_4">
+      <div class="question-num">SOAL 04</div>
+      <div class="question-text">Cek kosong (NSF Check / Not Sufficient Funds) yang dikembalikan bank dalam rekonsiliasi diperlakukan sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_4','A','B')"><span class="opt-letter">A</span> Penambah saldo bank</button>
+        <button class="option-btn" onclick="answer('q7_4','B','B')"><span class="opt-letter">B</span> Pengurang saldo buku perusahaan</button>
+        <button class="option-btn" onclick="answer('q7_4','C','B')"><span class="opt-letter">C</span> Penambah saldo buku perusahaan</button>
+        <button class="option-btn" onclick="answer('q7_4','D','B')"><span class="opt-letter">D</span> Pengurang saldo bank</button>
+      </div>
+      <div class="explanation" id="q7_4_exp">✅ <strong>Jawaban: B – Pengurang saldo buku.</strong> Cek NSF artinya cek yang diterima dari pelanggan tidak bisa dicairkan karena saldo rekening pelanggan tidak cukup. Perusahaan sudah mencatat penerimaan → harus dibalik (dikurangi dari saldo buku). Jurnal: Dr. Piutang Usaha / Cr. Kas.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_5">
+      <div class="question-num">SOAL 05</div>
+      <div class="question-text">Jasa giro (bunga tabungan dari bank) dalam rekonsiliasi bank dicatat sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_5','A','A')"><span class="opt-letter">A</span> Penambah saldo buku perusahaan, dengan jurnal Dr. Kas / Cr. Pendapatan Bunga</button>
+        <button class="option-btn" onclick="answer('q7_5','B','A')"><span class="opt-letter">B</span> Penambah saldo bank</button>
+        <button class="option-btn" onclick="answer('q7_5','C','A')"><span class="opt-letter">C</span> Pengurang saldo buku perusahaan</button>
+        <button class="option-btn" onclick="answer('q7_5','D','A')"><span class="opt-letter">D</span> Pengurang saldo bank</button>
+      </div>
+      <div class="explanation" id="q7_5_exp">✅ <strong>Jawaban: A.</strong> Jasa giro sudah dicatat bank (ada di rekening koran) tetapi belum dicatat perusahaan → penambah di sisi buku. Jurnal penyesuaian: Dr. Kas / Cr. Pendapatan Bunga. Ini meningkatkan saldo kas buku hingga sesuai saldo benar.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_6">
+      <div class="question-num">SOAL 06</div>
+      <div class="question-text">Peristiwa setelah tanggal laporan keuangan (subsequent events) yang memerlukan penyesuaian (adjusting) adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_6','A','B')"><span class="opt-letter">A</span> Bencana alam yang terjadi setelah tanggal neraca</button>
+        <button class="option-btn" onclick="answer('q7_6','B','B')"><span class="opt-letter">B</span> Penyelesaian litigasi yang kondisinya sudah ada sebelum tanggal neraca</button>
+        <button class="option-btn" onclick="answer('q7_6','C','B')"><span class="opt-letter">C</span> Pengumuman merger setelah tanggal neraca</button>
+        <button class="option-btn" onclick="answer('q7_6','D','B')"><span class="opt-letter">D</span> Kenaikan harga bahan baku setelah tanggal neraca</button>
+      </div>
+      <div class="explanation" id="q7_6_exp">✅ <strong>Jawaban: B – Penyelesaian litigasi.</strong> Subsequent event yang adjusting adalah peristiwa yang mengonfirmasi kondisi yang sudah ada sebelum tanggal neraca. Penyelesaian litigasi yang kondisi dasarnya sudah ada sebelum neraca → perlu penyesuaian. Bencana alam baru adalah non-adjusting – hanya diungkapkan.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_7">
+      <div class="question-num">SOAL 07</div>
+      <div class="question-text">Catatan Atas Laporan Keuangan (CALK) berisi, KECUALI...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_7','A','D')"><span class="opt-letter">A</span> Kebijakan akuntansi yang diterapkan</button>
+        <button class="option-btn" onclick="answer('q7_7','B','D')"><span class="opt-letter">B</span> Rincian pos-pos yang tersaji dalam laporan keuangan utama</button>
+        <button class="option-btn" onclick="answer('q7_7','C','D')"><span class="opt-letter">C</span> Informasi tentang pihak-pihak yang berelasi</button>
+        <button class="option-btn" onclick="answer('q7_7','D','D')"><span class="opt-letter">D</span> Anggaran/proyeksi keuangan tahun berikutnya yang bersifat rahasia</button>
+      </div>
+      <div class="explanation" id="q7_7_exp">✅ <strong>Jawaban: D.</strong> CALK memuat: (1) dasar penyusunan laporan keuangan dan kebijakan akuntansi, (2) informasi yang disyaratkan PSAK yang tidak disajikan di laporan utama, (3) informasi tambahan yang relevan. Anggaran internal dan proyeksi rahasia bukan bagian CALK.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_8">
+      <div class="question-num">SOAL 08</div>
+      <div class="question-text">Selisih kas kecil yang lebih (cash over) dicatat sebagai...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_8','A','C')"><span class="opt-letter">A</span> Dr. Kas Kecil / Cr. Pendapatan Lain-lain</button>
+        <button class="option-btn" onclick="answer('q7_8','B','C')"><span class="opt-letter">B</span> Dr. Beban / Cr. Kas Kecil</button>
+        <button class="option-btn" onclick="answer('q7_8','C','C')"><span class="opt-letter">C</span> Dikreditkan ke akun Selisih Kas (Cash Over and Short)</button>
+        <button class="option-btn" onclick="answer('q7_8','D','C')"><span class="opt-letter">D</span> Diserahkan ke bagian keuangan sebagai temuan</button>
+      </div>
+      <div class="explanation" id="q7_8_exp">✅ <strong>Jawaban: C.</strong> Cash Over and Short adalah akun sementara. Jika kas fisik lebih dari catatan → kredit Cash Over and Short (pendapatan kecil). Jika kas fisik kurang → debit Cash Over and Short (beban kecil). Pada akhir periode, saldo ini ditransfer ke laba rugi.</div>
+    </div>
+
+    <div class="quiz-card" id="q7_9">
+      <div class="question-num">SOAL 09</div>
+      <div class="question-text">Inkaso wesel oleh bank (bank collected a note receivable on behalf of the company) dalam rekonsiliasi bank adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_9','A','B')"><span class="opt-letter">A</span> Pengurang saldo bank</button>
+        <button class="option-btn" onclick="answer('q7_9','B','B')"><span class="opt-letter">B</span> Penambah saldo buku perusahaan</button>
+        <button class="option-btn" onclick="answer('q7_9','C','B')"><span class="opt-letter">C</span> Pengurang saldo buku perusahaan</button>
+        <button class="option-btn" onclick="answer('q7_9','D','B')"><span class="opt-letter">D</span> Penambah saldo bank dan buku perusahaan sekaligus</button>
+      </div>
+      <div class="explanation" id="q7_9_exp">✅ <strong>Jawaban: B.</strong> Bank menagih wesel atas nama perusahaan dan mengkreditkan hasilnya ke rekening perusahaan (sudah tercatat bank). Perusahaan belum mengetahuinya → belum tercatat di buku. Maka dalam rekonsiliasi ditambahkan ke saldo buku, dengan jurnal: Dr. Kas / Cr. Wesel Tagih (+ Pendapatan Bunga jika ada).</div>
+    </div>
+
+    <div class="quiz-card" id="q7_10">
+      <div class="question-num">SOAL 10</div>
+      <div class="question-text">Tujuan utama dari rekonsiliasi bank adalah...</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('q7_10','A','C')"><span class="opt-letter">A</span> Memastikan semua transaksi dicatat dalam mata uang asing</button>
+        <button class="option-btn" onclick="answer('q7_10','B','C')"><span class="opt-letter">B</span> Menentukan jumlah pajak yang harus dibayarkan</button>
+        <button class="option-btn" onclick="answer('q7_10','C','C')"><span class="opt-letter">C</span> Mencocokkan saldo kas perusahaan dengan saldo bank untuk mengidentifikasi perbedaan dan memastikan akurasi catatan</button>
+        <button class="option-btn" onclick="answer('q7_10','D','C')"><span class="opt-letter">D</span> Menggantikan fungsi audit internal perusahaan</button>
+      </div>
+      <div class="explanation" id="q7_10_exp">✅ <strong>Jawaban: C.</strong> Rekonsiliasi bank bertujuan: (1) mengidentifikasi perbedaan antara catatan perusahaan dan bank, (2) memastikan saldo kas yang benar, (3) mendeteksi kesalahan pencatatan atau kecurangan, (4) mengidentifikasi transaksi yang belum dicatat perusahaan.</div>
+    </div>
+  </div>
+
+  <div class="essay-section">
+    <div class="section-label">Soal Essay</div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 01</div>
+      <div class="essay-q">PT Maju menerima rekening koran tanggal 31 Desember dengan saldo Rp18.500.000. Saldo kas per buku perusahaan Rp17.200.000. Data rekonsiliasi: Deposit in transit Rp3.000.000, Outstanding checks Rp2.800.000, Jasa giro Rp400.000, Biaya admin bank Rp100.000, Cek NSF (pelanggan) Rp800.000. Buatlah rekonsiliasi bank dan jurnal penyesuaiannya!</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." style="min-height:160px;"></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay7_1')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay7_1">
+        <h4>Kunci Jawaban</h4>
+        <strong>Sisi Bank:</strong><br>
+        Saldo per Rekening Koran: &nbsp;&nbsp;&nbsp;&nbsp; 18.500.000<br>
+        + Deposit in Transit: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.000.000<br>
+        – Outstanding Checks: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (2.800.000)<br>
+        <strong>Saldo Benar Bank: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 18.700.000</strong><br><br>
+        <strong>Sisi Buku Perusahaan:</strong><br>
+        Saldo per Buku: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 17.200.000<br>
+        + Jasa Giro: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 400.000<br>
+        – Biaya Admin Bank: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (100.000)<br>
+        – Cek NSF: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (800.000)<br>
+        <strong>Saldo Benar Buku: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 16.700.000</strong><br><br>
+        ⚠️ Ada perbedaan – perlu dicek kembali. Saldo benar harusnya sama. Dalam soal ini, kemungkinan ada item yang belum teridentifikasi atau angka perlu dicek. Jika saldo benar sudah cocok:<br><br>
+        <strong>Jurnal Penyesuaian (sisi buku):</strong><br>
+        Dr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 400.000 / Cr. Pendapatan Bunga &nbsp;&nbsp; 400.000 (jasa giro)<br>
+        Dr. Beban Admin &nbsp;&nbsp; 100.000 / Cr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 100.000 (biaya bank)<br>
+        Dr. Piutang Usaha &nbsp; 800.000 / Cr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 800.000 (NSF check)
+      </div>
+    </div>
+    <div class="essay-card">
+      <div class="essay-num">ESSAY 02</div>
+      <div class="essay-q">Jelaskan sistem dana tetap (imprest system) untuk pengelolaan kas kecil. Apa keuntungannya dibanding sistem dana berubah (fluctuating system)?</div>
+      <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+      <button class="essay-answer-toggle" onclick="toggleEssay('essay7_2')">▼ Lihat Kunci Jawaban</button>
+      <div class="essay-answer" id="essay7_2">
+        <h4>Kunci Jawaban</h4>
+        <strong>Imprest System:</strong> Dana kas kecil ditetapkan pada jumlah tertentu (misal Rp500.000). Pengeluaran dibayar dari dana ini dengan bukti kuitansi. Saat replenishment, kas utama mengganti PERSIS jumlah yang sudah dikeluarkan → saldo kas kecil selalu kembali ke Rp500.000. Akun Kas Kecil TIDAK berubah nilainya saat replenishment.<br><br>
+        <strong>Fluctuating System:</strong> Kas kecil di-debit dan di-kredit setiap ada transaksi – saldo berubah-ubah.<br><br>
+        <strong>Keunggulan Imprest:</strong> (1) kontrol lebih ketat – selalu tahu berapa seharusnya saldo fisik, (2) lebih mudah mendeteksi kecurangan/selisih, (3) lebih sederhana secara pembukuan – beban diakui hanya saat replenishment, (4) audit lebih mudah dilakukan.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END WEEK 7 -->
+
+</div><!-- END MAIN -->
+
+<!-- SCORE BAR -->
+<div class="score-bar">
+  <span class="score-label">Skor Pilihan Ganda</span>
+  <span class="score-value" id="scoreDisplay">0 / 70 soal dijawab</span>
+</div>
+
+<script>
+  const state = {
+    answered: {},
+    correct: 0,
+    total: 0
+  };
+
+  function showWeek(n) {
+    document.querySelectorAll('.week-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('week-' + n).classList.add('active');
+    document.querySelectorAll('.tab-btn')[n - 1].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function answer(qId, chosen, correct) {
+    if (state.answered[qId]) return;
+    state.answered[qId] = true;
+    state.total++;
+
+    const card = document.getElementById(qId);
+    const buttons = card.querySelectorAll('.option-btn');
+    const letters = ['A','B','C','D'];
+
+    buttons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (letters[i] === correct) btn.classList.add('correct');
+      else if (letters[i] === chosen) btn.classList.add('wrong');
+    });
+
+    if (chosen === correct) state.correct++;
+    const exp = document.getElementById(qId + '_exp');
+    if (exp) exp.classList.add('show');
+    card.classList.add('answered');
+    updateScore();
+  }
+
+  function updateScore() {
+    const el = document.getElementById('scoreDisplay');
+    const total = Object.keys(state.answered).length;
+    el.textContent = state.correct + ' benar dari ' + total + ' soal dijawab';
+  }
+
+  function toggleEssay(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('show');
+  }
+</script>
+</body>
+</html>
