@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi UTS - Akuntansi Keuangan Menengah 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 40px 30px; border-radius: 12px; margin-bottom: 30px; text-align: center; }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; justify-content: center; }
+        .nav-tabs button { padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9em; font-weight: 600; background: #fff; color: #1e3c72; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .nav-tabs button:hover, .nav-tabs button.active { background: #1e3c72; color: white; }
+        .section { display: none; background: white; border-radius: 12px; padding: 35px; margin-bottom: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.08); }
+        .section.active { display: block; }
+        .section h2 { color: #1e3c72; font-size: 1.6em; margin-bottom: 20px; border-bottom: 3px solid #2a5298; padding-bottom: 10px; }
+        .section h3 { color: #2a5298; margin: 20px 0 10px; font-size: 1.2em; }
+        .section h4 { color: #444; margin: 15px 0 8px; }
+        .section p, .section li { margin-bottom: 8px; }
+        .section ul, .section ol { padding-left: 25px; margin-bottom: 15px; }
+        .highlight { background: #e8f0fe; border-left: 4px solid #2a5298; padding: 15px; border-radius: 0 8px 8px 0; margin: 15px 0; }
+        .quiz-section { margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ddd; }
+        .quiz-section h3 { color: #d63384; }
+        .question { background: #fafafa; border: 1px solid #eee; border-radius: 8px; padding: 18px; margin-bottom: 15px; }
+        .question p { font-weight: 600; margin-bottom: 10px; }
+        .question label { display: block; padding: 6px 10px; margin: 4px 0; border-radius: 5px; cursor: pointer; transition: background 0.2s; }
+        .question label:hover { background: #e8f0fe; }
+        .answer { display: none; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 12px; margin-top: 10px; }
+        .answer.show { display: block; }
+        .btn-show { background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-top: 8px; font-size: 0.85em; }
+        .btn-show:hover { background: #218838; }
+        .essay-section { margin-top: 20px; }
+        .essay-question { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 18px; margin-bottom: 15px; }
+        .essay-question p { font-weight: 600; }
+        .essay-answer { display: none; background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 8px; padding: 15px; margin-top: 10px; }
+        .essay-answer.show { display: block; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #1e3c72; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        @media (max-width: 768px) { .container { padding: 10px; } .section { padding: 20px; } header h1 { font-size: 1.5em; } .nav-tabs button { padding: 8px 12px; font-size: 0.8em; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Materi UTS - Akuntansi Keuangan Menengah 1</h1>
+        <p>Dra. Abriyani Puspaningsih, MSi, Ak, CA, Awan CPA</p>
+        <p>Minggu 1 - 7 | Persiapan UTS</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="active" onclick="showSection('minggu1')">Minggu 1</button>
+        <button onclick="showSection('minggu2')">Minggu 2</button>
+        <button onclick="showSection('minggu3')">Minggu 3</button>
+        <button onclick="showSection('minggu4')">Minggu 4</button>
+        <button onclick="showSection('minggu5')">Minggu 5</button>
+        <button onclick="showSection('minggu6')">Minggu 6</button>
+        <button onclick="showSection('minggu7')">Minggu 7</button>
+        <button onclick="showSection('soal')">Bank Soal UTS</button>
+    </div>
+
+    <!-- MINGGU 1: Pendahuluan & Akuntansi Keuangan dan Standar Akuntansi -->
+    <div id="minggu1" class="section active">
+        <h2>Minggu 1: Pendahuluan - Akuntansi Keuangan dan Standar Akuntansi</h2>
+        
+        <h3>1.1 Pengertian Akuntansi Keuangan</h3>
+        <p>Akuntansi keuangan adalah proses pencatatan, pengklasifikasian, pengikhtisaran, dan pelaporan transaksi keuangan suatu entitas yang ditujukan untuk pihak eksternal (investor, kreditor, pemerintah, dll).</p>
+        
+        <div class="highlight">
+            <strong>Tujuan Utama Akuntansi Keuangan:</strong> Menyediakan informasi keuangan yang berguna bagi pengguna dalam pengambilan keputusan ekonomi.
+        </div>
+
+        <h3>1.2 Perbedaan Akuntansi Keuangan dan Akuntansi Manajemen</h3>
+        <table>
+            <tr><th>Aspek</th><th>Akuntansi Keuangan</th><th>Akuntansi Manajemen</th></tr>
+            <tr><td>Pengguna</td><td>Pihak eksternal</td><td>Pihak internal (manajemen)</td></tr>
+            <tr><td>Standar</td><td>Mengikuti SAK/IFRS</td><td>Tidak terikat standar</td></tr>
+            <tr><td>Fokus</td><td>Historis</td><td>Masa depan (perencanaan)</td></tr>
+            <tr><td>Laporan</td><td>Laporan keuangan umum</td><td>Laporan khusus sesuai kebutuhan</td></tr>
+            <tr><td>Sifat</td><td>Wajib (mandatory)</td><td>Sukarela (voluntary)</td></tr>
+        </table>
+
+        <h3>1.3 Standar Akuntansi di Indonesia</h3>
+        <ul>
+            <li><strong>SAK (Standar Akuntansi Keuangan)</strong> - diadopsi dari IFRS, berlaku untuk entitas yang memiliki akuntabilitas publik</li>
+            <li><strong>SAK ETAP</strong> - untuk entitas tanpa akuntabilitas publik signifikan</li>
+            <li><strong>SAK EMKM</strong> - untuk entitas mikro, kecil, dan menengah</li>
+            <li><strong>SAK Syariah</strong> - untuk entitas yang melakukan transaksi syariah</li>
+        </ul>
+
+        <h3>1.4 IFRS (International Financial Reporting Standards)</h3>
+        <p>IFRS adalah standar akuntansi internasional yang diterbitkan oleh IASB (International Accounting Standards Board). Indonesia telah mengadopsi IFRS secara bertahap sejak 2012.</p>
+        
+        <h4>Manfaat Konvergensi IFRS:</h4>
+        <ul>
+            <li>Meningkatkan daya banding laporan keuangan antar negara</li>
+            <li>Memudahkan akses pasar modal internasional</li>
+            <li>Meningkatkan transparansi dan kualitas pelaporan</li>
+            <li>Mengurangi biaya penyusunan laporan untuk perusahaan multinasional</li>
+        </ul>
+
+        <h3>1.5 Badan Penyusun Standar</h3>
+        <ul>
+            <li><strong>IASB</strong> - International Accounting Standards Board (internasional)</li>
+            <li><strong>DSAK-IAI</strong> - Dewan Standar Akuntansi Keuangan - Ikatan Akuntan Indonesia (Indonesia)</li>
+            <li><strong>FASB</strong> - Financial Accounting Standards Board (Amerika Serikat)</li>
+        </ul>
+
+        <!-- Soal Minggu 1 -->
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 1</h3>
+            
+            <div class="question">
+                <p>1. Akuntansi keuangan ditujukan terutama untuk...</p>
+                <label><input type="radio" name="q1_1"> a. Manajemen internal perusahaan</label>
+                <label><input type="radio" name="q1_1"> b. Pihak eksternal seperti investor dan kreditor</label>
+                <label><input type="radio" name="q1_1"> c. Karyawan perusahaan</label>
+                <label><input type="radio" name="q1_1"> d. Auditor internal</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Akuntansi keuangan menyajikan informasi untuk pihak eksternal yang berkepentingan.</div>
+            </div>
+
+            <div class="question">
+                <p>2. Badan yang menyusun standar akuntansi keuangan di Indonesia adalah...</p>
+                <label><input type="radio" name="q1_2"> a. FASB</label>
+                <label><input type="radio" name="q1_2"> b. IASB</label>
+                <label><input type="radio" name="q1_2"> c. DSAK-IAI</label>
+                <label><input type="radio" name="q1_2"> d. SEC</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - DSAK-IAI (Dewan Standar Akuntansi Keuangan - Ikatan Akuntan Indonesia) bertanggung jawab menyusun SAK.</div>
+            </div>
+
+            <div class="question">
+                <p>3. SAK ETAP digunakan oleh entitas yang...</p>
+                <label><input type="radio" name="q1_3"> a. Terdaftar di bursa efek</label>
+                <label><input type="radio" name="q1_3"> b. Tidak memiliki akuntabilitas publik signifikan</label>
+                <label><input type="radio" name="q1_3"> c. Hanya beroperasi di luar negeri</label>
+                <label><input type="radio" name="q1_3"> d. Melakukan transaksi syariah</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - SAK ETAP ditujukan untuk entitas tanpa akuntabilitas publik yang signifikan.</div>
+            </div>
+
+            <div class="question">
+                <p>4. IFRS diterbitkan oleh...</p>
+                <label><input type="radio" name="q1_4"> a. DSAK-IAI</label>
+                <label><input type="radio" name="q1_4"> b. FASB</label>
+                <label><input type="radio" name="q1_4"> c. IASB</label>
+                <label><input type="radio" name="q1_4"> d. SEC</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - IASB (International Accounting Standards Board) menerbitkan IFRS.</div>
+            </div>
+
+            <div class="question">
+                <p>5. Manfaat konvergensi IFRS adalah...</p>
+                <label><input type="radio" name="q1_5"> a. Mengurangi jumlah laporan keuangan</label>
+                <label><input type="radio" name="q1_5"> b. Meningkatkan daya banding laporan keuangan antar negara</label>
+                <label><input type="radio" name="q1_5"> c. Menghilangkan kebutuhan audit</label>
+                <label><input type="radio" name="q1_5"> d. Mempermudah penghindaran pajak</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Konvergensi IFRS meningkatkan komparabilitas laporan keuangan secara global.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 1</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan perbedaan antara akuntansi keuangan dan akuntansi manajemen! (minimal 3 aspek)</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p>Perbedaan akuntansi keuangan dan akuntansi manajemen:</p>
+                    <ul>
+                        <li><strong>Pengguna:</strong> Akuntansi keuangan untuk pihak eksternal (investor, kreditor), sedangkan akuntansi manajemen untuk pihak internal (manajemen).</li>
+                        <li><strong>Standar:</strong> Akuntansi keuangan wajib mengikuti SAK/IFRS, sedangkan akuntansi manajemen tidak terikat standar tertentu.</li>
+                        <li><strong>Orientasi waktu:</strong> Akuntansi keuangan berfokus pada data historis, sedangkan akuntansi manajemen berorientasi masa depan untuk perencanaan.</li>
+                        <li><strong>Sifat pelaporan:</strong> Akuntansi keuangan bersifat wajib (mandatory), sedangkan akuntansi manajemen bersifat sukarela (voluntary).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Jelaskan mengapa Indonesia perlu mengadopsi IFRS dan apa manfaatnya!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p>Indonesia perlu mengadopsi IFRS karena:</p>
+                    <ul>
+                        <li>Globalisasi ekonomi menuntut keseragaman standar pelaporan keuangan agar laporan keuangan dapat dibandingkan secara internasional.</li>
+                        <li>Memudahkan perusahaan Indonesia mengakses pasar modal internasional.</li>
+                        <li>Meningkatkan kepercayaan investor asing terhadap laporan keuangan perusahaan Indonesia.</li>
+                        <li>Mengurangi biaya penyusunan laporan keuangan bagi perusahaan multinasional yang beroperasi di Indonesia.</li>
+                        <li>Meningkatkan transparansi dan kualitas informasi keuangan.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINGGU 2: Kerangka Konseptual -->
+    <div id="minggu2" class="section">
+        <h2>Minggu 2: Kerangka Konseptual (Conceptual Framework)</h2>
+        
+        <h3>2.1 Pengertian Kerangka Konseptual</h3>
+        <p>Kerangka konseptual adalah suatu sistem koheren yang terdiri dari tujuan dan konsep fundamental yang saling terkait, yang menjadi landasan dalam penetapan standar akuntansi dan memberikan pedoman dalam penyelesaian masalah akuntansi.</p>
+
+        <h3>2.2 Tujuan Pelaporan Keuangan</h3>
+        <div class="highlight">
+            <strong>Tujuan Umum:</strong> Menyediakan informasi keuangan tentang entitas pelapor yang berguna bagi investor, kreditor, dan pengguna lainnya dalam pengambilan keputusan ekonomi.
+        </div>
+        <ul>
+            <li>Memberikan informasi tentang posisi keuangan (aset, liabilitas, ekuitas)</li>
+            <li>Memberikan informasi tentang kinerja keuangan (pendapatan dan beban)</li>
+            <li>Memberikan informasi tentang perubahan posisi keuangan (arus kas)</li>
+        </ul>
+
+        <h3>2.3 Karakteristik Kualitatif Informasi Keuangan</h3>
+        <h4>A. Karakteristik Kualitatif Fundamental:</h4>
+        <ul>
+            <li><strong>Relevansi (Relevance)</strong> - Informasi mampu membuat perbedaan dalam keputusan pengguna
+                <ul>
+                    <li>Nilai prediktif (predictive value)</li>
+                    <li>Nilai konfirmasi (confirmatory value)</li>
+                    <li>Materialitas</li>
+                </ul>
+            </li>
+            <li><strong>Representasi Tepat (Faithful Representation)</strong> - Informasi menggambarkan secara tepat fenomena yang dimaksud
+                <ul>
+                    <li>Lengkap (complete)</li>
+                    <li>Netral (neutral)</li>
+                    <li>Bebas dari kesalahan (free from error)</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>B. Karakteristik Kualitatif Peningkat:</h4>
+        <ul>
+            <li><strong>Keterbandingan (Comparability)</strong> - dapat dibandingkan antar entitas dan antar periode</li>
+            <li><strong>Keterverifikasian (Verifiability)</strong> - dapat diverifikasi kebenarannya</li>
+            <li><strong>Ketepatwaktuan (Timeliness)</strong> - tersedia tepat waktu</li>
+            <li><strong>Keterpahaman (Understandability)</strong> - dapat dipahami pengguna</li>
+        </ul>
+
+        <h3>2.4 Unsur-unsur Laporan Keuangan</h3>
+        <table>
+            <tr><th>Unsur</th><th>Definisi</th><th>Laporan</th></tr>
+            <tr><td>Aset</td><td>Sumber daya yang dikuasai entitas akibat peristiwa masa lalu dan manfaat ekonomi masa depan diharapkan mengalir ke entitas</td><td>Posisi Keuangan</td></tr>
+            <tr><td>Liabilitas</td><td>Kewajiban kini entitas yang timbul dari peristiwa masa lalu, penyelesaiannya mengakibatkan arus keluar sumber daya</td><td>Posisi Keuangan</td></tr>
+            <tr><td>Ekuitas</td><td>Hak residual atas aset entitas setelah dikurangi semua liabilitas</td><td>Posisi Keuangan</td></tr>
+            <tr><td>Pendapatan</td><td>Kenaikan manfaat ekonomi dalam bentuk arus masuk atau peningkatan aset atau penurunan liabilitas</td><td>Laba Rugi</td></tr>
+            <tr><td>Beban</td><td>Penurunan manfaat ekonomi dalam bentuk arus keluar atau penurunan aset atau kenaikan liabilitas</td><td>Laba Rugi</td></tr>
+        </table>
+
+        <h3>2.5 Asumsi Dasar</h3>
+        <ul>
+            <li><strong>Basis Akrual (Accrual Basis)</strong> - transaksi diakui saat terjadi, bukan saat kas diterima/dibayar</li>
+            <li><strong>Kelangsungan Usaha (Going Concern)</strong> - entitas diasumsikan akan berlanjut di masa depan</li>
+            <li><strong>Entitas Ekonomi (Economic Entity)</strong> - aktivitas entitas terpisah dari pemiliknya</li>
+            <li><strong>Unit Moneter (Monetary Unit)</strong> - transaksi diukur dalam satuan uang</li>
+            <li><strong>Periodisitas (Periodicity)</strong> - aktivitas ekonomi dibagi dalam periode waktu tertentu</li>
+        </ul>
+
+        <h3>2.6 Prinsip Pengakuan dan Pengukuran</h3>
+        <ul>
+            <li><strong>Prinsip Biaya Historis</strong> - aset dicatat sebesar biaya perolehannya</li>
+            <li><strong>Prinsip Pengakuan Pendapatan</strong> - pendapatan diakui saat kewajiban kinerja terpenuhi</li>
+            <li><strong>Prinsip Penandingan (Matching)</strong> - beban diakui pada periode yang sama dengan pendapatan terkait</li>
+            <li><strong>Prinsip Pengungkapan Penuh (Full Disclosure)</strong> - semua informasi material harus diungkapkan</li>
+        </ul>
+
+        <!-- Soal Minggu 2 -->
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 2</h3>
+            
+            <div class="question">
+                <p>1. Karakteristik kualitatif fundamental informasi keuangan adalah...</p>
+                <label><input type="radio" name="q2_1"> a. Keterbandingan dan ketepatwaktuan</label>
+                <label><input type="radio" name="q2_1"> b. Relevansi dan representasi tepat</label>
+                <label><input type="radio" name="q2_1"> c. Keterpahaman dan keterverifikasian</label>
+                <label><input type="radio" name="q2_1"> d. Materialitas dan netralitas</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Dua karakteristik kualitatif fundamental adalah relevansi dan representasi tepat (faithful representation).</div>
+            </div>
+
+            <div class="question">
+                <p>2. Asumsi bahwa entitas akan terus beroperasi di masa depan disebut...</p>
+                <label><input type="radio" name="q2_2"> a. Accrual basis</label>
+                <label><input type="radio" name="q2_2"> b. Economic entity</label>
+                <label><input type="radio" name="q2_2"> c. Going concern</label>
+                <label><input type="radio" name="q2_2"> d. Periodicity</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Going concern adalah asumsi kelangsungan usaha bahwa entitas akan terus beroperasi di masa mendatang.</div>
+            </div>
+
+            <div class="question">
+                <p>3. Ekuitas didefinisikan sebagai...</p>
+                <label><input type="radio" name="q2_3"> a. Total aset dikurangi total pendapatan</label>
+                <label><input type="radio" name="q2_3"> b. Hak residual atas aset setelah dikurangi semua liabilitas</label>
+                <label><input type="radio" name="q2_3"> c. Total liabilitas dikurangi total aset</label>
+                <label><input type="radio" name="q2_3"> d. Total pendapatan dikurangi total beban</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Ekuitas = Aset - Liabilitas (hak residual atas aset setelah dikurangi semua liabilitas).</div>
+            </div>
+
+            <div class="question">
+                <p>4. Prinsip yang menyatakan bahwa beban harus diakui pada periode yang sama dengan pendapatan terkait adalah...</p>
+                <label><input type="radio" name="q2_4"> a. Prinsip biaya historis</label>
+                <label><input type="radio" name="q2_4"> b. Prinsip pengungkapan penuh</label>
+                <label><input type="radio" name="q2_4"> c. Prinsip penandingan (matching)</label>
+                <label><input type="radio" name="q2_4"> d. Prinsip konservatisme</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Prinsip penandingan (matching principle) mengharuskan beban diakui pada periode yang sama dengan pendapatan yang dihasilkan.</div>
+            </div>
+
+            <div class="question">
+                <p>5. Informasi keuangan memiliki nilai prediktif artinya...</p>
+                <label><input type="radio" name="q2_5"> a. Dapat digunakan untuk memprediksi hasil di masa depan</label>
+                <label><input type="radio" name="q2_5"> b. Dapat diverifikasi oleh auditor</label>
+                <label><input type="radio" name="q2_5"> c. Dapat dibandingkan antar perusahaan</label>
+                <label><input type="radio" name="q2_5"> d. Dapat dipahami oleh semua pengguna</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: A</strong> - Nilai prediktif berarti informasi dapat digunakan sebagai input dalam proses prediksi hasil masa depan.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 2</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan karakteristik kualitatif fundamental informasi keuangan beserta komponen-komponennya!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p>Karakteristik kualitatif fundamental terdiri dari:</p>
+                    <ol>
+                        <li><strong>Relevansi:</strong> Informasi relevan jika mampu membuat perbedaan dalam keputusan pengguna. Komponen: nilai prediktif (dapat digunakan untuk memprediksi masa depan), nilai konfirmasi (dapat mengkonfirmasi evaluasi masa lalu), dan materialitas (informasi material jika penghilangan/salah saji dapat mempengaruhi keputusan).</li>
+                        <li><strong>Representasi Tepat:</strong> Informasi merepresentasikan secara tepat fenomena yang dimaksud. Komponen: lengkap (mencakup semua informasi yang diperlukan), netral (tidak bias), dan bebas dari kesalahan (proses yang digunakan bebas dari kesalahan).</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Sebutkan dan jelaskan 5 asumsi dasar dalam kerangka konseptual akuntansi!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <ol>
+                        <li><strong>Basis Akrual:</strong> Transaksi dicatat saat terjadi, bukan saat kas diterima atau dibayarkan.</li>
+                        <li><strong>Kelangsungan Usaha (Going Concern):</strong> Entitas diasumsikan akan terus beroperasi di masa depan tanpa ada niat untuk likuidasi.</li>
+                        <li><strong>Entitas Ekonomi:</strong> Aktivitas ekonomi entitas harus terpisah dan dibedakan dari aktivitas pemilik dan entitas lain.</li>
+                        <li><strong>Unit Moneter:</strong> Semua transaksi ekonomi harus dicatat dan dilaporkan dalam satuan mata uang.</li>
+                        <li><strong>Periodisitas:</strong> Aktivitas ekonomi entitas dapat dibagi menjadi periode-periode waktu tertentu untuk pelaporan.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MINGGU 3: Sistem Informasi Akuntansi -->
+    <div id="minggu3" class="section">
+        <h2>Minggu 3: Sistem Informasi Akuntansi</h2>
+        
+        <h3>3.1 Pengertian Sistem Informasi Akuntansi (SIA)</h3>
+        <p>Sistem Informasi Akuntansi adalah sistem yang mengumpulkan, mencatat, menyimpan, dan memproses data akuntansi untuk menghasilkan informasi bagi pengambil keputusan.</p>
+
+        <div class="highlight">
+            <strong>Komponen SIA:</strong> People (SDM), Procedures (Prosedur), Data, Software, IT Infrastructure, Internal Controls.
+        </div>
+
+        <h3>3.2 Siklus Akuntansi</h3>
+        <ol>
+            <li><strong>Identifikasi transaksi</strong> - menentukan peristiwa ekonomi yang perlu dicatat</li>
+            <li><strong>Analisis transaksi</strong> - menentukan akun yang terpengaruh dan jumlahnya</li>
+            <li><strong>Pencatatan dalam jurnal (Journalizing)</strong> - mencatat transaksi secara kronologis</li>
+            <li><strong>Posting ke buku besar (Posting to Ledger)</strong> - memindahkan data ke akun masing-masing</li>
+            <li><strong>Penyusunan neraca saldo (Trial Balance)</strong> - memverifikasi keseimbangan debit-kredit</li>
+            <li><strong>Jurnal penyesuaian (Adjusting Entries)</strong> - menyesuaikan akun pada akhir periode</li>
+            <li><strong>Neraca saldo disesuaikan (Adjusted Trial Balance)</strong></li>
+            <li><strong>Penyusunan laporan keuangan</strong></li>
+            <li><strong>Jurnal penutup (Closing Entries)</strong> - menutup akun nominal</li>
+            <li><strong>Neraca saldo setelah penutupan (Post-closing Trial Balance)</strong></li>
+        </ol>
+
+        <h3>3.3 Persamaan Dasar Akuntansi</h3>
+        <div class="highlight">
+            <strong>Aset = Liabilitas + Ekuitas</strong><br>
+            atau secara lebih rinci:<br>
+            <strong>Aset = Liabilitas + Modal + Pendapatan - Beban - Prive</strong>
+        </div>
+
+        <h3>3.4 Aturan Debit dan Kredit</h3>
+        <table>
+            <tr><th>Akun</th><th>Bertambah</th><th>Berkurang</th><th>Saldo Normal</th></tr>
+            <tr><td>Aset</td><td>Debit</td><td>Kredit</td><td>Debit</td></tr>
+            <tr><td>Liabilitas</td><td>Kredit</td><td>Debit</td><td>Kredit</td></tr>
+            <tr><td>Ekuitas</td><td>Kredit</td><td>Debit</td><td>Kredit</td></tr>
+            <tr><td>Pendapatan</td><td>Kredit</td><td>Debit</td><td>Kredit</td></tr>
+            <tr><td>Beban</td><td>Debit</td><td>Kredit</td><td>Debit</td></tr>
+        </table>
+
+        <h3>3.5 Jurnal Penyesuaian</h3>
+        <p>Jurnal penyesuaian diperlukan untuk:</p>
+        <ul>
+            <li><strong>Beban dibayar di muka (Prepaid Expenses)</strong> - beban yang sudah dibayar tetapi belum menjadi beban periode berjalan</li>
+            <li><strong>Pendapatan diterima di muka (Unearned Revenue)</strong> - pendapatan yang sudah diterima kasnya tetapi belum menjadi pendapatan</li>
+            <li><strong>Beban yang masih harus dibayar (Accrued Expenses)</strong> - beban yang sudah terjadi tetapi belum dibayar</li>
+            <li><strong>Pendapatan yang masih harus diterima (Accrued Revenue)</strong> - pendapatan yang sudah menjadi hak tetapi belum diterima</li>
+            <li><strong>Penyusutan (Depreciation)</strong> - alokasi biaya aset tetap selama umur manfaatnya</li>
+        </ul>
+
+        <!-- Soal Minggu 3 -->
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 3</h3>
+            
+            <div class="question">
+                <p>1. Urutan yang benar dalam siklus akuntansi adalah...</p>
+                <label><input type="radio" name="q3_1"> a. Posting - Jurnal - Laporan Keuangan - Trial Balance</label>
+                <label><input type="radio" name="q3_1"> b. Jurnal - Posting - Trial Balance - Laporan Keuangan</label>
+                <label><input type="radio" name="q3_1"> c. Trial Balance - Jurnal - Posting - Laporan Keuangan</label>
+                <label><input type="radio" name="q3_1"> d. Laporan Keuangan - Jurnal - Posting - Trial Balance</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Urutan: Jurnal > Posting ke Buku Besar > Neraca Saldo > Laporan Keuangan.</div>
+            </div>
+
+            <div class="question">
+                <p>2. Saldo normal akun beban adalah...</p>
+                <label><input type="radio" name="q3_2"> a. Kredit</label>
+                <label><input type="radio" name="q3_2"> b. Debit</label>
+                <label><input type="radio" name="q3_2"> c. Bisa debit atau kredit</label>
+                <label><input type="radio" name="q3_2"> d. Tidak memiliki saldo normal</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Akun beban memiliki saldo normal di sisi debit.</div>
+            </div>
+
+            <div class="question">
+                <p>3. Gaji karyawan bulan Desember yang baru dibayar pada Januari termasuk...</p>
+                <label><input type="radio" name="q3_3"> a. Prepaid expense</label>
+                <label><input type="radio" name="q3_3"> b. Unearned revenue</label>
+                <label><input type="radio" name="q3_3"> c. Accrued expense</label>
+                <label><input type="radio" name="q3_3"> d. Accrued revenue</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Accrued expense (beban yang masih harus dibayar) adalah beban yang sudah terjadi tetapi belum dibayar.</div>
+            </div>
+
+            <div class="question">
+                <p>4. Persamaan dasar akuntansi yang benar adalah...</p>
+                <label><input type="radio" name="q3_4"> a. Aset = Liabilitas - Ekuitas</label>
+                <label><input type="radio" name="q3_4"> b. Aset + Liabilitas = Ekuitas</label>
+                <label><input type="radio" name="q3_4"> c. Aset = Liabilitas + Ekuitas</label>
+                <label><input type="radio" name="q3_4"> d. Liabilitas = Aset + Ekuitas</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Persamaan dasar akuntansi: Aset = Liabilitas + Ekuitas.</div>
+            </div>
+
+            <div class="question">
+                <p>5. Jurnal penutup dilakukan untuk menutup akun...</p>
+                <label><input type="radio" name="q3_5"> a. Aset dan liabilitas</label>
+                <label><input type="radio" name="q3_5"> b. Pendapatan, beban, dan prive</label>
+                <label><input type="radio" name="q3_5"> c. Hanya akun kas</label>
+                <label><input type="radio" name="q3_5"> d. Semua akun di buku besar</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Jurnal penutup menutup akun nominal (pendapatan, beban, dan prive) ke akun modal/laba ditahan.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 3</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan langkah-langkah dalam siklus akuntansi secara berurutan!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <ol>
+                        <li>Identifikasi dan analisis transaksi dari dokumen sumber</li>
+                        <li>Pencatatan transaksi ke dalam jurnal umum (journalizing)</li>
+                        <li>Posting dari jurnal ke buku besar (ledger)</li>
+                        <li>Penyusunan neraca saldo (trial balance)</li>
+                        <li>Pembuatan jurnal penyesuaian (adjusting entries)</li>
+                        <li>Penyusunan neraca saldo setelah penyesuaian</li>
+                        <li>Penyusunan laporan keuangan</li>
+                        <li>Pembuatan jurnal penutup (closing entries)</li>
+                        <li>Penyusunan neraca saldo setelah penutupan</li>
+                        <li>Pembuatan jurnal pembalik (reversing entries) - opsional</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Jelaskan 4 jenis jurnal penyesuaian dan berikan contoh masing-masing!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <ol>
+                        <li><strong>Beban dibayar di muka (Prepaid Expenses):</strong> Contoh: Asuransi dibayar 1 tahun di muka Rp12.000.000 pada 1 Juli. Per 31 Desember, 6 bulan sudah menjadi beban. Penyesuaian: Dr. Beban Asuransi Rp6.000.000; Cr. Asuransi Dibayar di Muka Rp6.000.000.</li>
+                        <li><strong>Pendapatan diterima di muka (Unearned Revenue):</strong> Contoh: Menerima uang sewa Rp24.000.000 untuk 12 bulan pada 1 Oktober. Per 31 Desember, 3 bulan sudah menjadi pendapatan. Penyesuaian: Dr. Pendapatan Diterima di Muka Rp6.000.000; Cr. Pendapatan Sewa Rp6.000.000.</li>
+                        <li><strong>Beban yang masih harus dibayar (Accrued Expenses):</strong> Contoh: Gaji karyawan bulan Desember Rp5.000.000 belum dibayar. Penyesuaian: Dr. Beban Gaji Rp5.000.000; Cr. Utang Gaji Rp5.000.000.</li>
+                        <li><strong>Pendapatan yang masih harus diterima (Accrued Revenue):</strong> Contoh: Bunga deposito Rp1.000.000 untuk Desember belum diterima. Penyesuaian: Dr. Piutang Bunga Rp1.000.000; Cr. Pendapatan Bunga Rp1.000.000.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINGGU 4: Income Statement, Statement of Comprehensive Income, Retained Earnings, Statement of Changes in Equity -->
+    <div id="minggu4" class="section">
+        <h2>Minggu 4: Laporan Laba Rugi & Laporan Perubahan Ekuitas</h2>
+        
+        <h3>4.1 Laporan Laba Rugi (Income Statement)</h3>
+        <p>Laporan laba rugi menyajikan informasi tentang kinerja keuangan entitas selama suatu periode, meliputi pendapatan dan beban.</p>
+
+        <h4>Format Laporan Laba Rugi:</h4>
+        <p><strong>A. Single Step:</strong></p>
+        <div class="highlight">
+            Total Pendapatan - Total Beban = Laba/Rugi Bersih
+        </div>
+        
+        <p><strong>B. Multiple Step:</strong></p>
+        <div class="highlight">
+            Penjualan Bersih - HPP = Laba Kotor<br>
+            Laba Kotor - Beban Operasi = Laba Operasi<br>
+            Laba Operasi +/- Pos Lain-lain = Laba Sebelum Pajak<br>
+            Laba Sebelum Pajak - Pajak = Laba Bersih
+        </div>
+
+        <h3>4.2 Laporan Penghasilan Komprehensif (Statement of Comprehensive Income)</h3>
+        <p>Penghasilan komprehensif mencakup semua perubahan ekuitas selama suatu periode yang berasal dari transaksi non-pemilik.</p>
+        
+        <h4>Komponen Penghasilan Komprehensif Lain (OCI):</h4>
+        <ul>
+            <li>Keuntungan/kerugian yang belum direalisasi atas instrumen keuangan tersedia untuk dijual</li>
+            <li>Keuntungan/kerugian aktuarial atas program imbalan pasti</li>
+            <li>Selisih kurs dari penjabaran laporan keuangan dalam mata uang asing</li>
+            <li>Keuntungan/kerugian dari instrumen lindung nilai (hedging)</li>
+            <li>Surplus revaluasi aset tetap</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>Total Comprehensive Income = Laba Bersih + Other Comprehensive Income (OCI)</strong>
+        </div>
+
+        <h3>4.3 Laporan Laba Ditahan (Retained Earnings Statement)</h3>
+        <div class="highlight">
+            Saldo Awal Laba Ditahan<br>
+            + Laba Bersih (atau - Rugi Bersih)<br>
+            - Dividen yang Dibagikan<br>
+            +/- Penyesuaian Periode Lalu<br>
+            = Saldo Akhir Laba Ditahan
+        </div>
+
+        <h3>4.4 Laporan Perubahan Ekuitas (Statement of Changes in Equity)</h3>
+        <p>Laporan ini menyajikan perubahan setiap komponen ekuitas selama periode pelaporan:</p>
+        <ul>
+            <li>Modal saham</li>
+            <li>Tambahan modal disetor (Additional Paid-in Capital)</li>
+            <li>Laba ditahan (Retained Earnings)</li>
+            <li>Akumulasi penghasilan komprehensif lain</li>
+            <li>Saham treasuri</li>
+        </ul>
+
+        <!-- Soal Minggu 4 -->
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 4</h3>
+            
+            <div class="question">
+                <p>1. Dalam format multiple step, laba kotor dihitung dari...</p>
+                <label><input type="radio" name="q4_1"> a. Penjualan - Beban Operasi</label>
+                <label><input type="radio" name="q4_1"> b. Penjualan Bersih - Harga Pokok Penjualan</label>
+                <label><input type="radio" name="q4_1"> c. Total Pendapatan - Total Beban</label>
+                <label><input type="radio" name="q4_1"> d. Laba Operasi - Pajak</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Laba Kotor (Gross Profit) = Penjualan Bersih - Harga Pokok Penjualan (HPP/COGS).</div>
+            </div>
+
+            <div class="question">
+                <p>2. Yang termasuk dalam Other Comprehensive Income (OCI) adalah...</p>
+                <label><input type="radio" name="q4_2"> a. Pendapatan penjualan</label>
+                <label><input type="radio" name="q4_2"> b. Beban gaji</label>
+                <label><input type="radio" name="q4_2"> c. Surplus revaluasi aset tetap</label>
+                <label><input type="radio" name="q4_2"> d. Beban penyusutan</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Surplus revaluasi aset tetap adalah salah satu komponen OCI.</div>
+            </div>
+
+            <div class="question">
+                <p>3. Rumus menghitung saldo akhir laba ditahan adalah...</p>
+                <label><input type="radio" name="q4_3"> a. Laba Bersih + Dividen</label>
+                <label><input type="radio" name="q4_3"> b. Saldo Awal + Laba Bersih - Dividen</label>
+                <label><input type="radio" name="q4_3"> c. Total Pendapatan - Total Beban</label>
+                <label><input type="radio" name="q4_3"> d. Modal Saham + Laba Bersih</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Saldo Akhir Laba Ditahan = Saldo Awal + Laba Bersih - Dividen (+/- penyesuaian periode lalu).</div>
+            </div>
+
+            <div class="question">
+                <p>4. Total penghasilan komprehensif dihitung dari...</p>
+                <label><input type="radio" name="q4_4"> a. Laba Bersih + OCI</label>
+                <label><input type="radio" name="q4_4"> b. Pendapatan - Beban</label>
+                <label><input type="radio" name="q4_4"> c. Laba Kotor - Beban Operasi</label>
+                <label><input type="radio" name="q4_4"> d. Laba Operasi + Pendapatan Lain</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: A</strong> - Total Comprehensive Income = Net Income + Other Comprehensive Income (OCI).</div>
+            </div>
+
+            <div class="question">
+                <p>5. Perbedaan laporan laba rugi single step dan multiple step adalah...</p>
+                <label><input type="radio" name="q4_5"> a. Single step hanya melaporkan pendapatan</label>
+                <label><input type="radio" name="q4_5"> b. Multiple step mengelompokkan pendapatan dan beban secara lebih rinci</label>
+                <label><input type="radio" name="q4_5"> c. Single step lebih detail dari multiple step</label>
+                <label><input type="radio" name="q4_5"> d. Tidak ada perbedaan</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Multiple step mengelompokkan pendapatan dan beban secara lebih rinci dengan menampilkan laba kotor, laba operasi, dan laba bersih secara terpisah.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 4</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan perbedaan format single step dan multiple step pada laporan laba rugi, serta sebutkan kelebihan masing-masing!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Single Step:</strong> Mengelompokkan semua pendapatan dalam satu kelompok dan semua beban dalam satu kelompok. Laba dihitung: Total Pendapatan - Total Beban. Kelebihan: sederhana dan mudah dipahami.</p>
+                    <p><strong>Multiple Step:</strong> Mengelompokkan pendapatan dan beban secara lebih rinci sehingga menghasilkan beberapa tingkatan laba (laba kotor, laba operasi, laba sebelum pajak, laba bersih). Kelebihan: memberikan informasi yang lebih detail tentang sumber laba, memisahkan aktivitas operasi dan non-operasi.</p>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Sebutkan dan jelaskan komponen-komponen Other Comprehensive Income (OCI)!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p>Komponen OCI meliputi:</p>
+                    <ol>
+                        <li><strong>Keuntungan/kerugian belum direalisasi atas investasi tersedia untuk dijual:</strong> Perubahan nilai wajar investasi yang belum dijual.</li>
+                        <li><strong>Keuntungan/kerugian aktuarial program imbalan pasti:</strong> Perubahan estimasi kewajiban pensiun.</li>
+                        <li><strong>Selisih kurs penjabaran laporan keuangan:</strong> Perbedaan kurs saat menerjemahkan laporan anak perusahaan di luar negeri.</li>
+                        <li><strong>Keuntungan/kerugian lindung nilai (hedging):</strong> Perubahan nilai instrumen derivatif yang memenuhi kriteria hedging.</li>
+                        <li><strong>Surplus revaluasi aset tetap:</strong> Kenaikan nilai aset tetap saat dilakukan revaluasi.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINGGU 5: Laporan Posisi Keuangan (Neraca) -->
+    <div id="minggu5" class="section">
+        <h2>Minggu 5: Laporan Posisi Keuangan (Neraca)</h2>
+        
+        <h3>5.1 Pengertian</h3>
+        <p>Laporan posisi keuangan (Statement of Financial Position/Balance Sheet) menyajikan informasi tentang aset, liabilitas, dan ekuitas entitas pada tanggal tertentu.</p>
+
+        <h3>5.2 Klasifikasi Aset</h3>
+        <h4>A. Aset Lancar (Current Assets):</h4>
+        <ul>
+            <li>Kas dan setara kas</li>
+            <li>Investasi jangka pendek</li>
+            <li>Piutang usaha</li>
+            <li>Persediaan</li>
+            <li>Beban dibayar di muka</li>
+        </ul>
+        <h4>B. Aset Tidak Lancar (Non-Current Assets):</h4>
+        <ul>
+            <li>Investasi jangka panjang</li>
+            <li>Aset tetap (Property, Plant & Equipment)</li>
+            <li>Aset tak berwujud (Intangible Assets)</li>
+            <li>Aset lain-lain</li>
+        </ul>
+
+        <h3>5.3 Klasifikasi Liabilitas</h3>
+        <h4>A. Liabilitas Jangka Pendek (Current Liabilities):</h4>
+        <ul>
+            <li>Utang usaha, utang wesel, utang gaji</li>
+            <li>Pendapatan diterima di muka</li>
+            <li>Bagian utang jangka panjang yang jatuh tempo dalam 1 tahun</li>
+        </ul>
+        <h4>B. Liabilitas Jangka Panjang (Non-Current Liabilities):</h4>
+        <ul>
+            <li>Utang obligasi, utang hipotek</li>
+            <li>Liabilitas imbalan pasca-kerja</li>
+            <li>Liabilitas pajak tangguhan</li>
+        </ul>
+
+        <h3>5.4 Komponen Ekuitas</h3>
+        <ul>
+            <li>Modal saham (Share Capital)</li>
+            <li>Tambahan modal disetor (Additional Paid-in Capital)</li>
+            <li>Laba ditahan (Retained Earnings)</li>
+            <li>Akumulasi penghasilan komprehensif lain</li>
+            <li>Saham treasuri (Treasury Stock) - pengurang</li>
+        </ul>
+
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 5</h3>
+            <div class="question">
+                <p>1. Yang termasuk aset lancar adalah...</p>
+                <label><input type="radio" name="q5_1"> a. Tanah</label>
+                <label><input type="radio" name="q5_1"> b. Goodwill</label>
+                <label><input type="radio" name="q5_1"> c. Persediaan barang dagang</label>
+                <label><input type="radio" name="q5_1"> d. Mesin pabrik</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Persediaan barang dagang adalah aset lancar karena diharapkan dijual dalam siklus operasi normal.</div>
+            </div>
+            <div class="question">
+                <p>2. Kriteria aset diklasifikasikan sebagai aset lancar jika...</p>
+                <label><input type="radio" name="q5_2"> a. Umur manfaatnya lebih dari 5 tahun</label>
+                <label><input type="radio" name="q5_2"> b. Diharapkan direalisasi dalam 12 bulan atau siklus operasi normal</label>
+                <label><input type="radio" name="q5_2"> c. Nilainya lebih dari Rp100 juta</label>
+                <label><input type="radio" name="q5_2"> d. Dimiliki untuk tujuan investasi jangka panjang</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Aset lancar diharapkan direalisasi, dijual, atau dikonsumsi dalam siklus operasi normal atau 12 bulan setelah periode pelaporan.</div>
+            </div>
+            <div class="question">
+                <p>3. Saham treasuri dalam laporan posisi keuangan disajikan sebagai...</p>
+                <label><input type="radio" name="q5_3"> a. Aset lancar</label>
+                <label><input type="radio" name="q5_3"> b. Investasi jangka panjang</label>
+                <label><input type="radio" name="q5_3"> c. Pengurang ekuitas</label>
+                <label><input type="radio" name="q5_3"> d. Liabilitas jangka pendek</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Saham treasuri (treasury stock) disajikan sebagai pengurang ekuitas.</div>
+            </div>
+            <div class="question">
+                <p>4. Utang obligasi yang jatuh tempo 3 tahun lagi termasuk...</p>
+                <label><input type="radio" name="q5_4"> a. Liabilitas jangka pendek</label>
+                <label><input type="radio" name="q5_4"> b. Liabilitas jangka panjang</label>
+                <label><input type="radio" name="q5_4"> c. Ekuitas</label>
+                <label><input type="radio" name="q5_4"> d. Aset tidak lancar</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Utang obligasi yang jatuh tempo lebih dari 12 bulan termasuk liabilitas jangka panjang.</div>
+            </div>
+            <div class="question">
+                <p>5. Laporan posisi keuangan menyajikan informasi pada...</p>
+                <label><input type="radio" name="q5_5"> a. Suatu periode tertentu</label>
+                <label><input type="radio" name="q5_5"> b. Suatu tanggal tertentu (titik waktu)</label>
+                <label><input type="radio" name="q5_5"> c. Sepanjang tahun buku</label>
+                <label><input type="radio" name="q5_5"> d. Setiap bulan</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Neraca menyajikan posisi keuangan pada suatu tanggal tertentu (point of time), bukan periode.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 5</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan klasifikasi aset dalam laporan posisi keuangan beserta contoh masing-masing!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Aset Lancar:</strong> Aset yang diharapkan direalisasi dalam 12 bulan atau siklus operasi normal. Contoh: kas, piutang usaha, persediaan, beban dibayar di muka.</p>
+                    <p><strong>Aset Tidak Lancar:</strong> Aset yang manfaatnya lebih dari 12 bulan. Contoh: tanah, bangunan, mesin (aset tetap), paten, goodwill (aset tak berwujud), investasi jangka panjang.</p>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Sebutkan komponen ekuitas dalam laporan posisi keuangan dan jelaskan masing-masing!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <ol>
+                        <li><strong>Modal Saham:</strong> Nilai nominal saham yang telah diterbitkan dan beredar.</li>
+                        <li><strong>Tambahan Modal Disetor (Agio Saham):</strong> Selisih harga jual saham di atas nilai nominal.</li>
+                        <li><strong>Laba Ditahan:</strong> Akumulasi laba bersih yang belum dibagikan sebagai dividen.</li>
+                        <li><strong>Akumulasi OCI:</strong> Akumulasi penghasilan komprehensif lain yang belum direalisasi.</li>
+                        <li><strong>Saham Treasuri:</strong> Saham yang dibeli kembali oleh perusahaan, disajikan sebagai pengurang ekuitas.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINGGU 6: Laporan Arus Kas -->
+    <div id="minggu6" class="section">
+        <h2>Minggu 6: Laporan Arus Kas (Statement of Cash Flows)</h2>
+        
+        <h3>6.1 Pengertian</h3>
+        <p>Laporan arus kas menyajikan informasi tentang penerimaan dan pengeluaran kas selama suatu periode, diklasifikasikan menurut aktivitas operasi, investasi, dan pendanaan.</p>
+
+        <h3>6.2 Klasifikasi Arus Kas</h3>
+        <h4>A. Aktivitas Operasi:</h4>
+        <ul>
+            <li>Penerimaan kas dari pelanggan</li>
+            <li>Pembayaran kas kepada pemasok dan karyawan</li>
+            <li>Pembayaran bunga dan pajak</li>
+            <li>Penerimaan dan pembayaran kas lain dari operasi</li>
+        </ul>
+        <h4>B. Aktivitas Investasi:</h4>
+        <ul>
+            <li>Pembelian/penjualan aset tetap</li>
+            <li>Pembelian/penjualan investasi</li>
+            <li>Pemberian/penerimaan pinjaman</li>
+        </ul>
+        <h4>C. Aktivitas Pendanaan:</h4>
+        <ul>
+            <li>Penerbitan/pembelian kembali saham</li>
+            <li>Penerimaan/pembayaran pinjaman jangka panjang</li>
+            <li>Pembayaran dividen</li>
+        </ul>
+
+        <h3>6.3 Metode Penyusunan Arus Kas Operasi</h3>
+        <h4>A. Metode Langsung (Direct Method):</h4>
+        <div class="highlight">
+            Menyajikan kelompok utama penerimaan dan pengeluaran kas bruto dari aktivitas operasi secara langsung.
+        </div>
+        <h4>B. Metode Tidak Langsung (Indirect Method):</h4>
+        <div class="highlight">
+            Dimulai dari laba bersih, kemudian disesuaikan dengan:<br>
+            - Transaksi non-kas (penyusutan, amortisasi)<br>
+            - Perubahan aset dan liabilitas operasi (piutang, persediaan, utang usaha)<br>
+            - Keuntungan/kerugian dari aktivitas investasi dan pendanaan
+        </div>
+
+        <h3>6.4 Contoh Metode Tidak Langsung</h3>
+        <table>
+            <tr><th>Item</th><th>Penyesuaian</th></tr>
+            <tr><td>Laba Bersih</td><td>Rp xxx</td></tr>
+            <tr><td>+ Penyusutan</td><td>Ditambahkan (non-kas)</td></tr>
+            <tr><td>+ Kenaikan utang usaha</td><td>Ditambahkan</td></tr>
+            <tr><td>- Kenaikan piutang usaha</td><td>Dikurangkan</td></tr>
+            <tr><td>- Kenaikan persediaan</td><td>Dikurangkan</td></tr>
+            <tr><td>- Keuntungan penjualan aset</td><td>Dikurangkan</td></tr>
+            <tr><td>+ Kerugian penjualan aset</td><td>Ditambahkan</td></tr>
+        </table>
+
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 6</h3>
+            <div class="question">
+                <p>1. Pembayaran dividen kepada pemegang saham termasuk arus kas dari aktivitas...</p>
+                <label><input type="radio" name="q6_1"> a. Operasi</label>
+                <label><input type="radio" name="q6_1"> b. Investasi</label>
+                <label><input type="radio" name="q6_1"> c. Pendanaan</label>
+                <label><input type="radio" name="q6_1"> d. Non-kas</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Pembayaran dividen termasuk aktivitas pendanaan (financing).</div>
+            </div>
+            <div class="question">
+                <p>2. Dalam metode tidak langsung, penyusutan di...</p>
+                <label><input type="radio" name="q6_2"> a. Dikurangkan dari laba bersih</label>
+                <label><input type="radio" name="q6_2"> b. Ditambahkan ke laba bersih</label>
+                <label><input type="radio" name="q6_2"> c. Tidak berpengaruh</label>
+                <label><input type="radio" name="q6_2"> d. Dicatat sebagai aktivitas investasi</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Penyusutan ditambahkan kembali ke laba bersih karena merupakan beban non-kas.</div>
+            </div>
+            <div class="question">
+                <p>3. Pembelian mesin secara tunai termasuk arus kas dari aktivitas...</p>
+                <label><input type="radio" name="q6_3"> a. Operasi</label>
+                <label><input type="radio" name="q6_3"> b. Investasi</label>
+                <label><input type="radio" name="q6_3"> c. Pendanaan</label>
+                <label><input type="radio" name="q6_3"> d. Non-operasi</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Pembelian aset tetap (mesin) termasuk arus kas dari aktivitas investasi.</div>
+            </div>
+            <div class="question">
+                <p>4. Jika piutang usaha naik, maka dalam metode tidak langsung...</p>
+                <label><input type="radio" name="q6_4"> a. Ditambahkan ke laba bersih</label>
+                <label><input type="radio" name="q6_4"> b. Dikurangkan dari laba bersih</label>
+                <label><input type="radio" name="q6_4"> c. Tidak berpengaruh</label>
+                <label><input type="radio" name="q6_4"> d. Dicatat terpisah</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Kenaikan piutang usaha dikurangkan karena pendapatan sudah diakui tapi kas belum diterima.</div>
+            </div>
+            <div class="question">
+                <p>5. Penerbitan saham baru termasuk arus kas dari aktivitas...</p>
+                <label><input type="radio" name="q6_5"> a. Operasi</label>
+                <label><input type="radio" name="q6_5"> b. Investasi</label>
+                <label><input type="radio" name="q6_5"> c. Pendanaan</label>
+                <label><input type="radio" name="q6_5"> d. Tidak dicatat</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Penerbitan saham termasuk aktivitas pendanaan (financing activities).</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 6</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan perbedaan metode langsung dan metode tidak langsung dalam penyusunan arus kas operasi!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Metode Langsung:</strong> Menyajikan penerimaan dan pengeluaran kas bruto dari aktivitas operasi secara rinci (kas diterima dari pelanggan, kas dibayar ke pemasok, dll). Lebih informatif namun lebih sulit disiapkan.</p>
+                    <p><strong>Metode Tidak Langsung:</strong> Dimulai dari laba bersih lalu disesuaikan dengan: (1) beban/pendapatan non-kas (penyusutan, amortisasi), (2) perubahan modal kerja (piutang, persediaan, utang usaha), dan (3) keuntungan/kerugian dari aktivitas non-operasi. Lebih mudah disiapkan dan lebih sering digunakan.</p>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Klasifikasikan transaksi berikut ke dalam aktivitas operasi, investasi, atau pendanaan: (a) Penerimaan dari pelanggan, (b) Pembelian gedung, (c) Pembayaran dividen, (d) Pembayaran gaji, (e) Penerbitan obligasi!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <ul>
+                        <li>(a) Penerimaan dari pelanggan - <strong>Aktivitas Operasi</strong> (berkaitan dengan kegiatan utama perusahaan)</li>
+                        <li>(b) Pembelian gedung - <strong>Aktivitas Investasi</strong> (pembelian aset jangka panjang)</li>
+                        <li>(c) Pembayaran dividen - <strong>Aktivitas Pendanaan</strong> (distribusi kepada pemegang saham)</li>
+                        <li>(d) Pembayaran gaji - <strong>Aktivitas Operasi</strong> (beban operasional rutin)</li>
+                        <li>(e) Penerbitan obligasi - <strong>Aktivitas Pendanaan</strong> (memperoleh dana dari kreditor jangka panjang)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINGGU 7: Pengendalian Interen, Kas Kecil, Rekonsiliasi Bank -->
+    <div id="minggu7" class="section">
+        <h2>Minggu 7: Pengendalian Intern, Kas Kecil, dan Rekonsiliasi Bank</h2>
+        
+        <h3>7.1 Pengendalian Intern (Internal Control)</h3>
+        <p>Pengendalian intern adalah proses yang dirancang untuk memberikan keyakinan memadai mengenai pencapaian tujuan: efektivitas operasi, keandalan pelaporan keuangan, dan kepatuhan terhadap peraturan.</p>
+
+        <h4>Komponen Pengendalian Intern (COSO Framework):</h4>
+        <ol>
+            <li><strong>Lingkungan Pengendalian</strong> - budaya organisasi, integritas, etika</li>
+            <li><strong>Penilaian Risiko</strong> - identifikasi dan analisis risiko</li>
+            <li><strong>Aktivitas Pengendalian</strong> - kebijakan dan prosedur (otorisasi, pemisahan tugas, dll)</li>
+            <li><strong>Informasi dan Komunikasi</strong> - sistem informasi yang memadai</li>
+            <li><strong>Pemantauan (Monitoring)</strong> - evaluasi berkelanjutan</li>
+        </ol>
+
+        <h4>Prinsip Pengendalian Intern atas Kas:</h4>
+        <ul>
+            <li>Pemisahan tugas (segregation of duties)</li>
+            <li>Otorisasi yang tepat</li>
+            <li>Dokumentasi yang memadai</li>
+            <li>Penjagaan fisik aset</li>
+            <li>Pengecekan independen (rekonsiliasi)</li>
+        </ul>
+
+        <h3>7.2 Kas Kecil (Petty Cash)</h3>
+        <p>Dana kas kecil adalah sejumlah uang tunai yang disisihkan untuk pembayaran pengeluaran kecil yang tidak praktis jika menggunakan cek.</p>
+
+        <h4>Sistem Imprest (Imprest System):</h4>
+        <ol>
+            <li><strong>Pembentukan:</strong> Dr. Kas Kecil; Cr. Kas di Bank</li>
+            <li><strong>Pengeluaran:</strong> Tidak dijurnal, hanya mengumpulkan bukti pengeluaran</li>
+            <li><strong>Pengisian kembali:</strong> Dr. Beban-beban (sesuai bukti); Cr. Kas di Bank</li>
+        </ol>
+
+        <div class="highlight">
+            <strong>Catatan:</strong> Dalam sistem imprest, akun Kas Kecil hanya dijurnal saat pembentukan atau perubahan jumlah dana. Pengisian kembali TIDAK mendebit kas kecil.
+        </div>
+
+        <h3>7.3 Rekonsiliasi Bank</h3>
+        <p>Rekonsiliasi bank adalah proses mencocokkan saldo kas menurut catatan perusahaan dengan saldo menurut laporan bank.</p>
+
+        <h4>Penyebab Perbedaan:</h4>
+        <table>
+            <tr><th>Dari Sisi Bank</th><th>Dari Sisi Perusahaan</th></tr>
+            <tr><td>Setoran dalam perjalanan (Deposit in Transit)</td><td>Jasa giro / pendapatan bunga dari bank</td></tr>
+            <tr><td>Cek yang beredar (Outstanding Checks)</td><td>Beban administrasi bank</td></tr>
+            <tr><td>Kesalahan bank</td><td>Penagihan piutang oleh bank (collection)</td></tr>
+            <tr><td></td><td>Cek kosong (NSF Check)</td></tr>
+            <tr><td></td><td>Kesalahan perusahaan</td></tr>
+        </table>
+
+        <h4>Format Rekonsiliasi Bank (Adjusted Balance Method):</h4>
+        <div class="highlight">
+            <strong>Saldo per Bank:</strong><br>
+            + Setoran dalam perjalanan<br>
+            - Cek yang beredar<br>
+            +/- Koreksi kesalahan bank<br>
+            = <strong>Saldo yang benar</strong><br><br>
+            <strong>Saldo per Buku:</strong><br>
+            + Penagihan oleh bank, jasa giro<br>
+            - Beban administrasi bank, cek kosong<br>
+            +/- Koreksi kesalahan perusahaan<br>
+            = <strong>Saldo yang benar</strong>
+        </div>
+
+        <p><strong>Penting:</strong> Hanya penyesuaian dari sisi buku perusahaan yang memerlukan jurnal penyesuaian.</p>
+
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda - Minggu 7</h3>
+            <div class="question">
+                <p>1. Dalam sistem imprest, jurnal pengisian kembali kas kecil adalah...</p>
+                <label><input type="radio" name="q7_1"> a. Dr. Kas Kecil; Cr. Kas di Bank</label>
+                <label><input type="radio" name="q7_1"> b. Dr. Beban-beban; Cr. Kas di Bank</label>
+                <label><input type="radio" name="q7_1"> c. Dr. Kas di Bank; Cr. Kas Kecil</label>
+                <label><input type="radio" name="q7_1"> d. Dr. Beban-beban; Cr. Kas Kecil</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Pengisian kembali: Dr. Beban-beban (sesuai bukti pengeluaran); Cr. Kas di Bank. Akun kas kecil tidak berubah.</div>
+            </div>
+            <div class="question">
+                <p>2. Setoran dalam perjalanan (deposit in transit) dalam rekonsiliasi bank...</p>
+                <label><input type="radio" name="q7_2"> a. Dikurangkan dari saldo bank</label>
+                <label><input type="radio" name="q7_2"> b. Ditambahkan ke saldo bank</label>
+                <label><input type="radio" name="q7_2"> c. Ditambahkan ke saldo buku</label>
+                <label><input type="radio" name="q7_2"> d. Dikurangkan dari saldo buku</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Deposit in transit ditambahkan ke saldo per bank karena perusahaan sudah mencatat tetapi bank belum.</div>
+            </div>
+            <div class="question">
+                <p>3. Cek kosong (NSF Check) dalam rekonsiliasi bank...</p>
+                <label><input type="radio" name="q7_3"> a. Ditambahkan ke saldo bank</label>
+                <label><input type="radio" name="q7_3"> b. Dikurangkan dari saldo bank</label>
+                <label><input type="radio" name="q7_3"> c. Ditambahkan ke saldo buku</label>
+                <label><input type="radio" name="q7_3"> d. Dikurangkan dari saldo buku</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: D</strong> - NSF Check dikurangkan dari saldo buku karena setoran yang sudah dicatat ternyata tidak dapat diuangkan.</div>
+            </div>
+            <div class="question">
+                <p>4. Komponen pengendalian intern menurut COSO yang benar adalah...</p>
+                <label><input type="radio" name="q7_4"> a. Lingkungan pengendalian, penilaian risiko, aktivitas pengendalian, informasi & komunikasi, pemantauan</label>
+                <label><input type="radio" name="q7_4"> b. Pencatatan, pelaporan, pengawasan, pengelolaan, pengendalian</label>
+                <label><input type="radio" name="q7_4"> c. Otorisasi, dokumentasi, pemisahan tugas, rekonsiliasi, audit</label>
+                <label><input type="radio" name="q7_4"> d. Perencanaan, pelaksanaan, pelaporan, evaluasi, tindak lanjut</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: A</strong> - Lima komponen COSO: Control Environment, Risk Assessment, Control Activities, Information & Communication, Monitoring.</div>
+            </div>
+            <div class="question">
+                <p>5. Yang memerlukan jurnal penyesuaian setelah rekonsiliasi bank adalah...</p>
+                <label><input type="radio" name="q7_5"> a. Setoran dalam perjalanan</label>
+                <label><input type="radio" name="q7_5"> b. Cek yang beredar</label>
+                <label><input type="radio" name="q7_5"> c. Beban administrasi bank yang belum dicatat</label>
+                <label><input type="radio" name="q7_5"> d. Kesalahan bank</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Hanya item yang menyesuaikan saldo buku perusahaan yang memerlukan jurnal penyesuaian.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay - Minggu 7</h3>
+            <div class="essay-question">
+                <p>1. Jelaskan prosedur kas kecil dengan sistem imprest dan buatkan jurnalnya!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Prosedur Sistem Imprest:</strong></p>
+                    <ol>
+                        <li><strong>Pembentukan dana:</strong> Ditentukan jumlah tetap dana kas kecil. Jurnal: Dr. Kas Kecil Rp5.000.000; Cr. Kas di Bank Rp5.000.000</li>
+                        <li><strong>Pengeluaran:</strong> Setiap pengeluaran didokumentasikan dengan voucher/bukti. TIDAK ada jurnal yang dicatat.</li>
+                        <li><strong>Pengisian kembali:</strong> Saat dana menipis, diisi kembali sejumlah pengeluaran yang telah dilakukan. Jurnal: Dr. Beban Transportasi Rp1.500.000; Dr. Beban ATK Rp800.000; Dr. Beban Konsumsi Rp700.000; Cr. Kas di Bank Rp3.000.000</li>
+                    </ol>
+                    <p><strong>Catatan:</strong> Saldo akun kas kecil tetap Rp5.000.000 (tidak berubah kecuali ada penambahan/pengurangan dana).</p>
+                </div>
+            </div>
+            <div class="essay-question">
+                <p>2. Buatlah rekonsiliasi bank dengan data berikut: Saldo per bank Rp50.000.000, Saldo per buku Rp47.500.000, Deposit in transit Rp5.000.000, Outstanding checks Rp8.000.000, Jasa giro Rp300.000, Biaya administrasi bank Rp200.000, Penagihan piutang oleh bank Rp400.000!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Rekonsiliasi Bank:</strong></p>
+                    <table>
+                        <tr><th>Saldo per Bank</th><th>Saldo per Buku</th></tr>
+                        <tr><td>Saldo per laporan bank: Rp50.000.000</td><td>Saldo per buku: Rp47.500.000</td></tr>
+                        <tr><td>+ Deposit in transit: Rp5.000.000</td><td>+ Jasa giro: Rp300.000</td></tr>
+                        <tr><td>- Outstanding checks: (Rp8.000.000)</td><td>+ Penagihan piutang: Rp400.000</td></tr>
+                        <tr><td></td><td>- Biaya admin bank: (Rp200.000)</td></tr>
+                        <tr><td><strong>Saldo benar: Rp47.000.000</strong></td><td><strong> Saldo yang disesuaikan: Rp48.000.000</strong></td></tr>
+                    </table>
+                    <p><strong>Jurnal Penyesuaian:</strong></p>
+                    <p>1. Dr. Kas Rp300.000; Cr. Pendapatan Bunga Rp300.000</p>
+                    <p>2. Dr. Kas Rp400.000; Cr. Piutang Usaha Rp400.000</p>
+                    <p>3. Dr. Beban Administrasi Bank Rp200.000; Cr. Kas Rp200.000</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANK SOAL UTS -->
+    <div id="soal" class="section">
+        <h2>Bank Soal UTS - Komprehensif (Minggu 1-7)</h2>
+        
+        <div class="quiz-section">
+            <h3>Soal Pilihan Ganda Komprehensif</h3>
+            
+            <div class="question">
+                <p>1. Laporan keuangan yang menyajikan posisi keuangan pada tanggal tertentu adalah...</p>
+                <label><input type="radio" name="qu_1"> a. Laporan Laba Rugi</label>
+                <label><input type="radio" name="qu_1"> b. Laporan Arus Kas</label>
+                <label><input type="radio" name="qu_1"> c. Laporan Posisi Keuangan (Neraca)</label>
+                <label><input type="radio" name="qu_1"> d. Laporan Perubahan Ekuitas</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong></div>
+            </div>
+
+            <div class="question">
+                <p>2. Prinsip akuntansi yang mengharuskan pendapatan diakui saat kewajiban kinerja terpenuhi adalah...</p>
+                <label><input type="radio" name="qu_2"> a. Matching principle</label>
+                <label><input type="radio" name="qu_2"> b. Revenue recognition</label>
+                <label><input type="radio" name="qu_2"> c. Full disclosure</label>
+                <label><input type="radio" name="qu_2"> d. Historical cost</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Revenue recognition principle mengharuskan pendapatan diakui saat kewajiban kinerja dipenuhi.</div>
+            </div>
+
+            <div class="question">
+                <p>3. Berikut yang BUKAN merupakan komponen OCI adalah...</p>
+                <label><input type="radio" name="qu_3"> a. Surplus revaluasi</label>
+                <label><input type="radio" name="qu_3"> b. Selisih kurs penjabaran</label>
+                <label><input type="radio" name="qu_3"> c. Beban penyusutan</label>
+                <label><input type="radio" name="qu_3"> d. Keuntungan lindung nilai</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Beban penyusutan adalah beban operasional yang masuk ke laba rugi, bukan OCI.</div>
+            </div>
+
+            <div class="question">
+                <p>4. Jika utang usaha naik dalam metode tidak langsung laporan arus kas, maka...</p>
+                <label><input type="radio" name="qu_4"> a. Dikurangkan dari laba bersih</label>
+                <label><input type="radio" name="qu_4"> b. Ditambahkan ke laba bersih</label>
+                <label><input type="radio" name="qu_4"> c. Tidak berpengaruh</label>
+                <label><input type="radio" name="qu_4"> d. Dicatat sebagai aktivitas pendanaan</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Kenaikan utang usaha ditambahkan karena beban sudah dicatat tapi kas belum dibayar.</div>
+            </div>
+
+            <div class="question">
+                <p>5. Pemisahan tugas (segregation of duties) merupakan bagian dari komponen pengendalian intern...</p>
+                <label><input type="radio" name="qu_5"> a. Lingkungan pengendalian</label>
+                <label><input type="radio" name="qu_5"> b. Penilaian risiko</label>
+                <label><input type="radio" name="qu_5"> c. Aktivitas pengendalian</label>
+                <label><input type="radio" name="qu_5"> d. Pemantauan</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: C</strong> - Pemisahan tugas termasuk dalam aktivitas pengendalian (control activities).</div>
+            </div>
+
+            <div class="question">
+                <p>6. Basis akrual berarti transaksi dicatat...</p>
+                <label><input type="radio" name="qu_6"> a. Saat kas diterima atau dibayarkan</label>
+                <label><input type="radio" name="qu_6"> b. Saat transaksi terjadi, terlepas dari penerimaan/pembayaran kas</label>
+                <label><input type="radio" name="qu_6"> c. Hanya saat akhir periode</label>
+                <label><input type="radio" name="qu_6"> d. Saat disetujui oleh manajemen</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Accrual basis mengakui transaksi saat terjadi, bukan saat kas berpindah.</div>
+            </div>
+
+            <div class="question">
+                <p>7. Goodwill dalam laporan posisi keuangan diklasifikasikan sebagai...</p>
+                <label><input type="radio" name="qu_7"> a. Aset lancar</label>
+                <label><input type="radio" name="qu_7"> b. Aset tak berwujud (tidak lancar)</label>
+                <label><input type="radio" name="qu_7"> c. Ekuitas</label>
+                <label><input type="radio" name="qu_7"> d. Liabilitas jangka panjang</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Goodwill adalah aset tak berwujud yang termasuk aset tidak lancar.</div>
+            </div>
+
+            <div class="question">
+                <p>8. Outstanding checks dalam rekonsiliasi bank...</p>
+                <label><input type="radio" name="qu_8"> a. Ditambahkan ke saldo bank</label>
+                <label><input type="radio" name="qu_8"> b. Dikurangkan dari saldo bank</label>
+                <label><input type="radio" name="qu_8"> c. Ditambahkan ke saldo buku</label>
+                <label><input type="radio" name="qu_8"> d. Dikurangkan dari saldo buku</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Outstanding checks dikurangkan dari saldo bank karena perusahaan sudah mencatat pengeluaran tapi bank belum memproses.</div>
+            </div>
+
+            <div class="question">
+                <p>9. Materialitas dalam kerangka konseptual berkaitan dengan karakteristik...</p>
+                <label><input type="radio" name="qu_9"> a. Keterbandingan</label>
+                <label><input type="radio" name="qu_9"> b. Relevansi</label>
+                <label><input type="radio" name="qu_9"> c. Representasi tepat</label>
+                <label><input type="radio" name="qu_9"> d. Keterverifikasian</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Materialitas merupakan aspek khusus entitas dari relevansi.</div>
+            </div>
+
+            <div class="question">
+                <p>10. Penerimaan kas dari penjualan aset tetap termasuk arus kas dari aktivitas...</p>
+                <label><input type="radio" name="qu_10"> a. Operasi</label>
+                <label><input type="radio" name="qu_10"> b. Investasi</label>
+                <label><input type="radio" name="qu_10"> c. Pendanaan</label>
+                <label><input type="radio" name="qu_10"> d. Non-kas</label>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer"><strong>Jawaban: B</strong> - Penjualan aset tetap termasuk aktivitas investasi.</div>
+            </div>
+        </div>
+
+        <div class="essay-section">
+            <h3>Soal Essay Komprehensif</h3>
+            
+            <div class="essay-question">
+                <p>1. Jelaskan secara lengkap kerangka konseptual akuntansi meliputi: tujuan pelaporan keuangan, karakteristik kualitatif, unsur laporan keuangan, dan asumsi dasar!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Tujuan:</strong> Menyediakan informasi keuangan yang berguna bagi investor, kreditor dalam pengambilan keputusan ekonomi.</p>
+                    <p><strong>Karakteristik Kualitatif:</strong> Fundamental (relevansi & representasi tepat) dan Peningkat (keterbandingan, keterverifikasian, ketepatwaktuan, keterpahaman).</p>
+                    <p><strong>Unsur Laporan Keuangan:</strong> Aset, Liabilitas, Ekuitas (posisi keuangan); Pendapatan dan Beban (kinerja keuangan).</p>
+                    <p><strong>Asumsi Dasar:</strong> Akrual, going concern, entitas ekonomi, unit moneter, periodisitas.</p>
+                </div>
+            </div>
+
+            <div class="essay-question">
+                <p>2. PT ABC memiliki data berikut: Penjualan Rp500.000.000, Retur Penjualan Rp20.000.000, HPP Rp280.000.000, Beban Operasi Rp80.000.000, Pendapatan Bunga Rp5.000.000, Beban Bunga Rp10.000.000, Pajak 25%. Susunlah Laporan Laba Rugi format Multiple Step!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>PT ABC - Laporan Laba Rugi (Multiple Step)</strong></p>
+                    <table>
+                        <tr><td>Penjualan</td><td>Rp500.000.000</td></tr>
+                        <tr><td>Retur Penjualan</td><td>(Rp20.000.000)</td></tr>
+                        <tr><td><strong>Penjualan Bersih</strong></td><td><strong>Rp480.000.000</strong></td></tr>
+                        <tr><td>Harga Pokok Penjualan</td><td>(Rp280.000.000)</td></tr>
+                        <tr><td><strong>Laba Kotor</strong></td><td><strong>Rp200.000.000</strong></td></tr>
+                        <tr><td>Beban Operasi</td><td>(Rp80.000.000)</td></tr>
+                        <tr><td><strong>Laba Operasi</strong></td><td><strong>Rp120.000.000</strong></td></tr>
+                        <tr><td>Pendapatan Bunga</td><td>Rp5.000.000</td></tr>
+                        <tr><td>Beban Bunga</td><td>(Rp10.000.000)</td></tr>
+                        <tr><td><strong>Laba Sebelum Pajak</strong></td><td><strong>Rp115.000.000</strong></td></tr>
+                        <tr><td>Pajak Penghasilan (25%)</td><td>(Rp28.750.000)</td></tr>
+                        <tr><td><strong>Laba Bersih</strong></td><td><strong>Rp86.250.000</strong></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="essay-question">
+                <p>3. Jelaskan perbedaan antara metode langsung dan tidak langsung dalam penyusunan laporan arus kas. Jika laba bersih Rp100.000.000, penyusutan Rp20.000.000, kenaikan piutang Rp15.000.000, dan kenaikan utang usaha Rp10.000.000, hitunglah arus kas dari aktivitas operasi menggunakan metode tidak langsung!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>Arus Kas dari Aktivitas Operasi (Metode Tidak Langsung):</strong></p>
+                    <table>
+                        <tr><td>Laba Bersih</td><td>Rp100.000.000</td></tr>
+                        <tr><td>+ Penyusutan</td><td>Rp20.000.000</td></tr>
+                        <tr><td>- Kenaikan piutang usaha</td><td>(Rp15.000.000)</td></tr>
+                        <tr><td>+ Kenaikan utang usaha</td><td>Rp10.000.000</td></tr>
+                        <tr><td><strong>Arus Kas Bersih dari Operasi</strong></td><td><strong>Rp115.000.000</strong></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="essay-question">
+                <p>4. Jelaskan sistem imprest untuk pengelolaan kas kecil dan berikan contoh jurnal untuk: (a) pembentukan dana Rp3.000.000, (b) pengisian kembali dengan bukti: beban transportasi Rp1.200.000, beban ATK Rp500.000, beban konsumsi Rp800.000!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <p><strong>(a) Pembentukan Dana Kas Kecil:</strong></p>
+                    <p>Dr. Kas Kecil Rp3.000.000<br>&nbsp;&nbsp;&nbsp;Cr. Kas di Bank Rp3.000.000</p>
+                    <p><strong>(b) Pengisian Kembali:</strong></p>
+                    <p>Dr. Beban Transportasi Rp1.200.000<br>Dr. Beban ATK Rp500.000<br>Dr. Beban Konsumsi Rp800.000<br>&nbsp;&nbsp;&nbsp;Cr. Kas di Bank Rp2.500.000</p>
+                    <p><strong>Catatan:</strong> Saldo akun kas kecil tetap Rp3.000.000. Pengisian kembali mendebit akun beban dan mengkredit kas di bank (bukan kas kecil).</p>
+                </div>
+            </div>
+
+            <div class="essay-question">
+                <p>5. Jelaskan 5 komponen pengendalian intern menurut COSO Framework beserta contoh penerapannya pada pengelolaan kas!</p>
+                <button class="btn-show" onclick="toggleAnswer(this)">Lihat Jawaban</button>
+                <div class="answer">
+                    <p><strong>Jawaban:</strong></p>
+                    <ol>
+                        <li><strong>Lingkungan Pengendalian:</strong> Tone at the top, manajemen menetapkan budaya kejujuran. Contoh: kebijakan etika dalam penanganan kas.</li>
+                        <li><strong>Penilaian Risiko:</strong> Identifikasi risiko kecurangan kas. Contoh: menilai risiko pencurian kas, transaksi fiktif.</li>
+                        <li><strong>Aktivitas Pengendalian:</strong> Prosedur dan kebijakan. Contoh: pemisahan tugas (yang menerima kas berbeda dengan yang mencatat), otorisasi pembayaran, limit transfer.</li>
+                        <li><strong>Informasi dan Komunikasi:</strong> Sistem yang memadai. Contoh: sistem kasir terkomputerisasi, pelaporan harian posisi kas.</li>
+                        <li><strong>Pemantauan:</strong> Evaluasi berkelanjutan. Contoh: rekonsiliasi bank bulanan, cash opname mendadak, audit internal.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 200, behavior: 'smooth' });
+        }
+
+        function toggleAnswer(btn) {
+            const answer = btn.nextElementSibling;
+            answer.classList.toggle('show');
+            btn.textContent = answer.classList.contains('show') ? 'Sembunyikan' : 'Lihat Jawaban';
+        }
+    </script>
+
+</div>
+</body>
+</html>
